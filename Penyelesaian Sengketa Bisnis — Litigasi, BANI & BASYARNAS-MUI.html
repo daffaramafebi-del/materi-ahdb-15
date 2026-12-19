@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modul Interaktif Project-Based Learning (PjBL) Aspek Hukum dalam Bisnis (ES25020): Penyelesaian Sengketa Bisnis melalui Litigasi, Arbitrase BANI, dan BASYARNAS-MUI — STIT Darul Hijrah Martapura.">
+  <title>Penyelesaian Sengketa Bisnis: Litigasi, BANI, dan BASYARNAS-MUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — ELEVATED CHARTER ACADEMIC PALETTE (LIGHT & DARK)
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ec;
+      --surface: #fffdf8;
+      --surface-alt: #f0eadc;
+      --surface-high: #e4dcc8;
+      --ink: #1a1e26;
+      --ink-muted: #4f5565;
+      --outline: #b08d57;
+      --outline-soft: #d9cfb8;
+
+      --navy: #14213d;
+      --navy-deep: #0f1b33;
+      --on-navy: #f7f4ec;
+      --navy-container: #e4e8f1;
+      --navy-brass: #d9bd8c;
+      --navy-muted: #cfd6e4;
+
+      --emerald: #2d5a4a;
+      --emerald-soft: rgba(45, 90, 74, 0.1);
+      --gold-dark: #8a6a35;
+      --crimson: #9b2c2c;
+      --crimson-soft: rgba(155, 44, 44, 0.09);
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #527196;
+
+      --font-serif: 'Libre Caslon Text', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius: 6px;
+      --radius-lg: 10px;
+      --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.09);
+      --shadow-pop: 0 16px 40px rgba(15, 27, 51, 0.18);
+      --brass-rule: 2.5px solid var(--outline);
+      --hairline: 1px solid var(--outline-soft);
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1320;
+      --surface: #141c2e;
+      --surface-alt: #1b253b;
+      --surface-high: #23304c;
+      --ink: #edeae2;
+      --ink-muted: #a6b0c3;
+      --outline: #c9a66b;
+      --outline-soft: #2c3a57;
+
+      --navy: #0a101d;
+      --navy-deep: #070c16;
+      --on-navy: #f3efe6;
+      --navy-container: #1f2d47;
+      --navy-brass: #dfc088;
+      --navy-muted: #b8c2d6;
+
+      --emerald: #4da383;
+      --emerald-soft: rgba(77, 163, 131, 0.14);
+      --gold-dark: #d4b072;
+      --crimson: #e06c6c;
+      --crimson-soft: rgba(224, 108, 108, 0.14);
+
+      --data-1: #7ea3db;
+      --data-2: #d4b072;
+      --data-3: #4da383;
+      --data-4: #8f9bb8;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. BASE & LAYOUT
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: clamp(0.96rem, 0.94rem + 0.15vw, 1.03rem);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    :focus-visible { outline: 2px solid var(--outline); outline-offset: 2px; }
+
+    /* Top Reading Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--outline), #e6c88a);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Glassmorphic Navbar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: var(--hairline);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--outline);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: all 0.18s var(--ease);
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .toc-link.active {
+      color: var(--on-navy);
+      background: var(--navy);
+    }
+    [data-theme="dark"] .toc-link.active {
+      color: #0d1320;
+      background: var(--outline);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.18s var(--ease);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-alt);
+    }
+
+    .icon-btn.active-toggle {
+      border-color: var(--outline);
+      background: color-mix(in srgb, var(--outline) 14%, var(--surface));
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER — ARCHITECTURAL CHARTER
+       ========================================================================== */
+    .hero-band {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1c2e54 100%);
+      color: var(--on-navy);
+      padding: clamp(2.5rem, 5vw, 4.25rem) 1.25rem clamp(2rem, 4vw, 3.25rem);
+      border-bottom: 3px solid var(--outline);
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      pointer-events: none;
+      background-image: radial-gradient(var(--navy-brass) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-brass);
+      margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+      padding: 0.2rem 0.55rem;
+      border: 1px solid rgba(217, 189, 140, 0.5);
+      border-radius: 4px;
+      background: rgba(217, 189, 140, 0.1);
+    }
+
+    .hero-band h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.4rem + 2.8vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.15rem;
+      max-width: 24ch;
+      color: #ffffff;
+    }
+
+    .hero-rule {
+      border: 0;
+      border-top: 1px solid rgba(217, 189, 140, 0.35);
+      margin: 1.25rem 0;
+    }
+
+    .hero-lede {
+      color: var(--navy-muted);
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      line-height: 1.6;
+      max-width: 68ch;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-gold {
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline);
+      background: var(--outline);
+      color: #0f1b33;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-ghost-light {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(217, 189, 140, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f7f4ec;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost-light:hover {
+      background: rgba(217, 189, 140, 0.16);
+      border-color: var(--navy-brass);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 1rem 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(217, 189, 140, 0.3);
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy-brass);
+    }
+    .meta-val { font-size: 0.9rem; color: #f7f4ec; }
+
+    /* ==========================================================================
+       4. MAIN PAGE GRID & COMPONENTS
+       ========================================================================== */
+    .page-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 5rem;
+      display: grid;
+      gap: 3rem;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Figure Cards */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 1.15rem;
+    }
+
+    .figure-card {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .figure-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .figure-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .figure-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-delta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 0.2rem;
+    }
+    .figure-delta.positive { color: var(--emerald); }
+
+    /* Section Header */
+    .section-block { display: grid; gap: 1.5rem; }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: 1rem;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.85rem;
+    }
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin: 0 0 0.35rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-sub {
+      color: var(--ink-muted);
+      margin: 0.55rem 0 0;
+      max-width: 72ch;
+      font-size: 0.95rem;
+    }
+
+    /* Editorial Layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .prose-col { display: grid; gap: 1rem; }
+    .prose-col p { margin: 0; }
+    .prose-col h3, .subhead-caslon {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+      color: var(--ink);
+      margin: 0.5rem 0 0;
+    }
+
+    .side-note {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 0.75rem;
+    }
+    .side-note-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin: 0;
+    }
+
+    .clean-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; }
+    .clean-list li::marker { color: var(--outline); font-weight: 700; }
+
+    /* Leaf Panels */
+    .leaf-panel {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 1.1rem;
+    }
+    .panel-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.75rem;
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Stamps & Badges */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--outline);
+      border-radius: 4px;
+      color: var(--gold-dark);
+      background: color-mix(in srgb, var(--outline) 8%, transparent);
+    }
+    .stamp.navy {
+      border-color: var(--navy);
+      color: var(--ink);
+      background: var(--navy-container);
+    }
+    .stamp.positive {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .stamp.error {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.16s var(--ease);
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--on-navy);
+      border: 1px solid var(--navy);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: var(--outline);
+      color: #0d1320;
+      border-color: var(--outline);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--outline-soft);
+    }
+    .btn-secondary:hover {
+      border-color: var(--outline);
+      background: var(--surface-alt);
+    }
+
+    /* ==========================================================================
+       5. NON-INTRUSIVE INLINE FOOTNOTE / GLOSSARY SYSTEM
+       ========================================================================== */
+    .term-ref {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0 1px;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline;
+      text-align: left;
+      border-bottom: 1.5px dotted var(--outline);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .term-ref:hover, .term-ref:focus-visible {
+      background-color: color-mix(in srgb, var(--outline) 16%, transparent);
+      border-bottom-style: solid;
+      border-radius: 2px;
+    }
+    .term-ref sup {
+      font-size: 0.68em;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-left: 1px;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    /* Minimal footnote mode when user toggles it off */
+    body.footnotes-minimal .term-ref {
+      border-bottom-color: transparent;
+    }
+    body.footnotes-minimal .term-ref:hover {
+      border-bottom-color: var(--outline);
+    }
+    body.footnotes-minimal .term-ref sup {
+      opacity: 0.45;
+    }
+
+    /* Floating Non-Intrusive Footnote Popover */
+    .footnote-popover {
+      position: fixed;
+      z-index: 1200;
+      width: min(370px, calc(100vw - 24px));
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .footnote-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .pop-close {
+      background: none;
+      border: 0;
+      color: var(--ink-muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+    .pop-close:hover { background: var(--surface-alt); color: var(--ink); }
+    .pop-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0.25rem 0 0.15rem;
+      color: var(--ink);
+    }
+    .pop-exp {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin: 0 0 0.45rem;
+    }
+    .pop-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem;
+    }
+    .pop-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      background: var(--emerald-soft);
+      transition: filter 0.15s ease;
+    }
+    .pop-link:hover { filter: brightness(0.95); text-decoration: underline; }
+
+    /* Floating Return-to-Reading Pill & Back-to-Top */
+    .return-pill {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 1100;
+      background: var(--navy);
+      color: var(--on-navy);
+      border: 1.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+    }
+    .return-pill.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 950;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--outline);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.2s var(--ease);
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy); color: var(--on-navy); }
+
+    /* ==========================================================================
+       6. INTERACTIVE WORKBENCHES, TABLES, SVG, TIMERS, QUIZ, GLOSSARY
+       ========================================================================== */
+    .workbench-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .scenario-list { display: grid; gap: 0.5rem; }
+    .choice-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline-soft);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .choice-btn:hover { background: var(--surface-alt); border-color: var(--outline); }
+    .choice-btn.active {
+      background: var(--navy-container);
+      border-color: var(--navy);
+      box-shadow: inset 3.5px 0 0 var(--outline);
+      font-weight: 600;
+    }
+
+    .diagnostic-output {
+      background: var(--bg);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: var(--hairline);
+    }
+    .kv-item { display: grid; gap: 0.2rem; align-content: start; }
+    .kv-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .kv-value { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+
+    /* SVG Diagram */
+    .diagram-svg { width: 100%; height: auto; display: block; }
+    .svg-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-node:hover { opacity: 0.86; }
+    .svg-hint {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--outline);
+      padding: 0.65rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    /* Tables & Column Filter */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--outline-soft);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--outline); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--navy);
+      color: var(--on-navy);
+      border-color: var(--navy);
+    }
+    [data-theme="dark"] .pill-btn.active {
+      background: var(--outline);
+      color: #0d1320;
+      border-color: var(--outline);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table.charter-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; text-align: left; }
+    table.charter-table thead th {
+      background: var(--surface-high);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.85rem 1rem;
+      border-bottom: var(--brass-rule);
+      color: var(--ink);
+    }
+    table.charter-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr:hover { background: var(--surface-alt); }
+    .col-dimmed { opacity: 0.35; transition: opacity 0.2s ease; }
+
+    /* Stepper Tabs */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 0.5rem;
+    }
+    .step-tab {
+      min-height: 48px;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+      align-content: start;
+      color: var(--ink);
+      transition: all 0.16s var(--ease);
+    }
+    .step-tab:hover { background: var(--surface-alt); border-color: var(--outline); }
+    .step-tab.active {
+      background: var(--navy);
+      color: var(--on-navy);
+      border-color: var(--navy);
+    }
+    [data-theme="dark"] .step-tab.active {
+      background: var(--outline);
+      color: #0d1320;
+      border-color: var(--outline);
+    }
+    .step-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+    .step-tab.active .step-num { color: var(--navy-brass); }
+    [data-theme="dark"] .step-tab.active .step-num { color: #1a1e26; }
+    .step-title { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+
+    /* Clause Inspector */
+    .clause-quote {
+      background: var(--surface-alt);
+      border-left: 3.5px solid var(--outline);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.03rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .clause-valid {
+      color: var(--emerald);
+      font-weight: 700;
+      font-style: normal;
+      background: var(--emerald-soft);
+      padding: 0.08rem 0.3rem;
+      border-radius: 3px;
+    }
+    .clause-void {
+      text-decoration: line-through;
+      color: var(--crimson);
+      font-weight: 700;
+      background: var(--crimson-soft);
+      padding: 0.08rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    /* Chart */
+    .chart-box { position: relative; min-height: 310px; width: 100%; }
+
+    /* Checklist & Inputs */
+    .progress-track {
+      height: 7px;
+      background: var(--surface-high);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      width: 0%;
+      transition: width 0.25s var(--ease);
+    }
+    .check-list { display: grid; gap: 0.5rem; }
+    .check-item {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-item:hover { background: var(--surface-alt); }
+    .check-item.checked { background: var(--emerald-soft); border-color: var(--emerald); }
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .charter-textarea, .charter-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 0.65rem 0.85rem;
+    }
+    .charter-textarea:focus, .charter-input:focus { border-color: var(--outline); outline: none; }
+
+    /* Live Courtroom Timer */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+    }
+    .timer-display {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+    .timer-display.urgent { color: var(--crimson); }
+
+    /* Rubric */
+    .rubric-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: var(--hairline);
+      align-items: center;
+    }
+    .tier-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
+    .tier-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.45rem;
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+    .tier-btn:hover { background: var(--surface-alt); border-color: var(--outline); }
+    .tier-btn.active { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+    [data-theme="dark"] .tier-btn.active { background: var(--outline); color: #0d1320; border-color: var(--outline); }
+
+    /* Mini Quiz */
+    .quiz-card {
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .quiz-q { font-weight: 600; color: var(--ink); margin: 0; }
+    .quiz-opts { display: grid; gap: 0.45rem; }
+    .quiz-opt {
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--outline); background: var(--surface-alt); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+    .quiz-rationale {
+      font-size: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--outline);
+      display: none;
+    }
+    .quiz-rationale.show { display: block; }
+
+    /* Glossary Grid */
+    .glossary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 0.9rem;
+    }
+    .gloss-card {
+      background: var(--bg);
+      border: 1px solid var(--outline-soft);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.05rem;
+      display: grid;
+      gap: 0.35rem;
+      align-content: start;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .gloss-card.pulse-highlight {
+      border-color: var(--outline);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--outline) 35%, transparent);
+    }
+    .gloss-term {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .gloss-exp { font-size: 0.78rem; font-weight: 600; color: var(--gold-dark); }
+    .gloss-desc { font-size: 0.86rem; color: var(--ink-muted); margin: 0; line-height: 1.55; }
+
+    /* Collapsible References */
+    details.charter-details {
+      background: var(--surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    details.charter-details summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      list-style: none;
+    }
+    details.charter-details summary::-webkit-details-marker { display: none; }
+    .bib-list {
+      margin: 0.85rem 0 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .doi-link {
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .doi-link:hover { text-decoration: underline; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .status-inline { font-size: 0.84rem; color: var(--emerald); font-weight: 600; }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--brass-rule);
+      background: var(--surface);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .reveal-section.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .editorial-split, .workbench-split, .rubric-row { grid-template-columns: 1fr; }
+      .nav-brand span.brand-text { display: none; }
+    }
+    @media (max-width: 640px) {
+      .tier-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footnote-popover {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: 12px !important;
+        width: auto;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .sticky-nav, .reading-progress, .hero-cta-row, .back-to-top, .return-pill, .footnote-popover, .timer-bar button, .action-bar button { display: none !important; }
+      body { background: #fff; color: #000; }
+      .leaf-panel, .figure-card, .side-note { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <nav class="sticky-nav" aria-label="Navigasi Utama Modul">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">ES25020 · Sengketa Bisnis</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#bagian-demarkasi" class="toc-link active">1. Demarkasi</a>
+        <a href="#bagian-komparasi" class="toc-link">2. BANI vs BASYARNAS</a>
+        <a href="#bagian-kasus" class="toc-link">3. Kasus &amp; LO</a>
+        <a href="#bagian-simulasi" class="toc-link">4. Simulasi &amp; Rubrik</a>
+        <a href="#bagian-kuis" class="toc-link">5. Kuis Cepat</a>
+        <a href="#bagian-glosarium" class="toc-link">6. Glosarium</a>
+        <a href="#bagian-referensi" class="toc-link">7. Referensi</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="icon-btn active-toggle" id="btn-toggle-footnotes" onclick="toggleFootnoteHighlight()" title="Tampilkan atau samarkan sorotan catatan kaki">
+          <span>ᵃ Catatan Kaki</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" onclick="toggleTheme()" aria-label="Ganti mode terang atau malam">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header id="top" class="hero-band">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <span class="hero-badge">Aspek Hukum dalam Bisnis (ES25020)</span>
+        <span>Pertemuan Ke-15 · <button type="button" class="term-ref" data-term="sub-cpmk" style="color: var(--navy-brass);">Sub-CPMK 14 (C6)</button></span>
+      </div>
+      <h1>Penyelesaian Sengketa Bisnis: Litigasi, Arbitrase BANI, dan BASYARNAS-MUI</h1>
+      <hr class="hero-rule">
+      <p class="hero-lede">
+        Sejak Putusan Mahkamah Konstitusi Nomor 93/PUU-X/2012 dan <button type="button" class="term-ref" data-term="perma" style="color: #fff;">PERMA</button> Nomor 3 Tahun 2023, sengketa ekonomi syariah tidak lagi mengenal dualisme pengadilan negara. Modul interaktif berbasis proyek ini memandu perumusan solusi forum sengketa, penyusunan <button type="button" class="term-ref" data-term="legal-opinion" style="color: #fff;">Legal Opinion</button>, serta simulasi persidangan mini arbitrase syariah.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#bagian-demarkasi" class="btn-gold">Mulai Eksplorasi ↓</a>
+        <a href="#diagnostik-forum" class="btn-ghost-light">Uji Diagnostik Forum</a>
+        <a href="#bagian-glosarium" class="btn-ghost-light">Buka Glosarium Istilah (35+)</a>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">Institusi &amp; Prodi</span>
+          <span class="meta-val">STIT Darul Hijrah Martapura — Ekonomi Syariah</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Model Pembelajaran</span>
+          <span class="meta-val"><button type="button" class="term-ref" data-term="pjbl" style="color: #fff;">Project-Based Learning (PjBL)</button> · Bobot 4%</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tim Pengampu</span>
+          <span class="meta-val">Daffa Aulia Ramadhan, M.E. &amp; Hery Irawan, M.E.</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Alokasi Waktu</span>
+          <span class="meta-val">TM 3×50′ · PT 3×60′ · BM 3×60′</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- KPI Figure Row -->
+    <section class="figure-row" aria-label="Parameter Utama Hukum Acara Arbitrase dan Kasus">
+      <article class="figure-card">
+        <span class="figure-kicker">Batas Pemeriksaan Arbitrase</span>
+        <span class="figure-value">180 Hari</span>
+        <span class="figure-delta">Pasal 48 ayat (1) UU No. 30/1999</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">Tenggat Pendaftaran Putusan</span>
+        <span class="figure-value">30 Hari</span>
+        <span class="figure-delta">Lewat batas: tidak dapat dieksekusi</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">Penunjukan Arbiter oleh Ketua PN/PA</span>
+        <span class="figure-value">14 Hari</span>
+        <span class="figure-delta">Pasal 4 PERMA No. 3/2023 (Final)</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-kicker">Total Klaim Kasus PjBL</span>
+        <span class="figure-value">Rp5,30 M</span>
+        <span class="figure-delta positive">Dijamin <button type="button" class="term-ref" data-term="shm">SHM</button> Senilai Rp6,50 Miliar</span>
+      </article>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 1: DEMARKASI KOMPETENSI ABSOLUT
+         ======================================================================== -->
+    <section id="bagian-demarkasi" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 01 · Arsitektur Peradilan &amp; <button type="button" class="term-ref" data-term="aps">APS</button></p>
+        <h2>Putusan MK No. 93/PUU-X/2012 Mengakhiri Dualisme Pilihan Forum Litigasi Ekonomi Syariah</h2>
+        <p class="section-sub">
+          Memahami garis batas <button type="button" class="term-ref" data-term="kompetensi-absolut">kompetensi absolut</button> antara Pengadilan Negeri dan Pengadilan Agama, serta landasan syariah penyelesaian damai di luar pengadilan (<button type="button" class="term-ref" data-term="ishlah"><em>Ishlah</em></button> dan <button type="button" class="term-ref" data-term="tahkim"><em>Tahkim</em></button>). <span style="font-size: 0.84rem; color: var(--gold-dark);">Tip: klik kata bergaris titik emas untuk membuka penjelasan catatan kaki.</span>
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            Dalam hukum acara perdata Indonesia, persoalan paling mendasar sebelum memeriksa pokok sengketa bisnis—baik akibat <button type="button" class="term-ref" data-term="wanprestasi">wanprestasi</button>, penundaan pembiayaan, maupun penyimpangan akad—adalah menentukan lembaga mana yang memiliki <strong><button type="button" class="term-ref" data-term="kompetensi-absolut">kompetensi absolut</button></strong>. Berbeda dengan kompetensi relatif yang didasarkan pada wilayah hukum kediaman pihak atau lokasi objek sengketa, kompetensi absolut bersifat mutlak dan imperatif berdasarkan pembagian lingkungan peradilan di bawah Mahkamah Agung, sehingga <strong>tidak dapat dialihkan melalui kesepakatan kontrak</strong>.
+          </p>
+          <p>
+            Sebelumnya, Penjelasan Pasal 55 ayat (2) UU Nomor 21 Tahun 2008 tentang Perbankan Syariah membuka celah pilihan forum (<button type="button" class="term-ref" data-term="choice-of-forum"><em>choice of forum</em></button>) antara Pengadilan Agama dan <em>“pengadilan dalam lingkungan Peradilan Umum”</em>. Dualisme norma ini memicu ketidakpastian hukum karena hukum materiil Pengadilan Negeri bertumpu pada <button type="button" class="term-ref" data-term="kuhperdata">KUHPerdata dan KUHD</button>, bukan prinsip syariah. Melalui <strong>Putusan MK Nomor 93/PUU-X/2012</strong>, frasa pengadilan dalam lingkungan Peradilan Umum dinyatakan inkonstitusional. Sejak saat itu, penyelesaian litigasi ekonomi syariah menjadi <strong>kompetensi absolut tunggal Pengadilan Agama (atau Mahkamah Syar’iyah)</strong> sebagaimana ditegaskan kembali dalam Pasal 49 huruf (i) UU Nomor 3 Tahun 2006 dan <strong><button type="button" class="term-ref" data-term="sema">SEMA</button> Nomor 2 Tahun 2019</strong>.
+          </p>
+          <h3>Prinsip Ishlah dan Instrumen Non-Litigasi (UU No. 30 Tahun 1999)</h3>
+          <p>
+            Di luar peradilan negara, pelaku usaha cenderung menghindari persidangan terbuka karena risiko kebocoran rahasia dagang, rusaknya reputasi korporasi, serta orientasi menang-kalah (<em>win-lose</em>). Dalam khazanah <button type="button" class="term-ref" data-term="fiqh-muamalah"><em>Fiqh Muamalah</em></button>, penyelesaian damai berakar pada prinsip <strong><button type="button" class="term-ref" data-term="ishlah">Ishlah / Al-Sulh</button></strong> (QS. Al-Hujurat: 9) dan <strong><button type="button" class="term-ref" data-term="tahkim">Tahkim</button></strong> (QS. An-Nisa: 35) yang menopang <button type="button" class="term-ref" data-term="maqashid"><em>Maqashid Syariah</em></button> berupa keadilan (<em>‘adalah</em>) dan perlindungan harta (<em>hifz al-mal</em>). Secara berjenjang, jalur non-litigasi ditempuh melalui musyawarah mufakat/restrukturisasi (<button type="button" class="term-ref" data-term="pbi">PBI</button> No. 9/19/PBI/2007), mediasi perbankan hingga Rp500 juta dan <button type="button" class="term-ref" data-term="laps-sjk">LAPS SJK</button> beserta inovasi mediasi elektronik, <button type="button" class="term-ref" data-term="binding-opinion"><em>binding opinion</em></button>, hingga ajudikasi privat di lembaga arbitrase.
+          </p>
+        </div>
+
+        <aside class="side-note" aria-label="Empat Rukun Sah Perdamaian">
+          <p class="side-note-title">4 Rukun Perdamaian (Al-Sulh) dalam Akad Syariah</p>
+          <ol class="clean-list">
+            <li><strong>Subjek cakap hukum:</strong> Pihak yang berdamai berwenang bertindak secara hukum dan berhak melepaskan haknya.</li>
+            <li><strong>Objek harta jelas:</strong> Berupa harta berwujud atau tidak berwujud yang nilainya terukur agar tidak menimbulkan kesamaran baru.</li>
+            <li><strong>Lingkup hak manusia:</strong> Terbatas pada pertikaian harta benda dan hak keperdataan yang dapat diganti.</li>
+            <li><strong>Forum pelaksanaan fleksibel:</strong> Dapat dibuat di luar persidangan maupun di dalam persidangan, lalu didaftarkan ke PA/PN agar berkekuatan eksekutorial.</li>
+          </ol>
+          <p class="section-sub" style="margin-top: 0.35rem; font-size: 0.87rem;">
+            Hakim Pengadilan Agama memedomani <strong>PERMA No. 2 Tahun 2008 (<button type="button" class="term-ref" data-term="khes">KHES</button>)</strong> serta <strong>Fatwa <button type="button" class="term-ref" data-term="dsn-mui">DSN-MUI</button></strong> sebagai hukum materiil, dan <strong>PERMA No. 14 Tahun 2016</strong> sebagai hukum acara formil.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive SVG Architecture Diagram -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Skema Arsitektur Penyelesaian Sengketa Bisnis di Indonesia</h3>
+          <span class="stamp">Klik kotak diagram untuk ringkasan cepat</span>
+        </div>
+        <svg class="diagram-svg" viewBox="0 0 960 305" role="img" aria-label="Diagram alur pemisahan jalur litigasi dan non-litigasi untuk sengketa konvensional dan ekonomi syariah">
+          <defs>
+            <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"/>
+            </marker>
+          </defs>
+          <!-- Root -->
+          <g class="svg-node" onclick="showSvgHint('Sengketa bisnis dapat timbul dari wanprestasi, penundaan pembiayaan, atau penyimpangan akad. Langkah pertama adalah memeriksa apakah ada klausula arbitrase tertulis yang sah.')">
+            <rect x="330" y="10" width="300" height="44" rx="5" fill="var(--navy)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="480" y="37" text-anchor="middle" fill="#f7f4ec" font-family="Inter, sans-serif" font-size="13" font-weight="700">SENGKETA BISNIS TIMBUL</text>
+          </g>
+
+          <path d="M 420 54 L 420 78 L 220 78 L 220 98" fill="none" stroke="var(--outline)" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+          <path d="M 540 54 L 540 78 L 720 78 L 720 98" fill="none" stroke="var(--outline)" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+          <!-- Left Branch -->
+          <rect x="65" y="100" width="310" height="40" rx="5" fill="var(--surface-high)" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="220" y="125" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="700">JALUR LITIGASI (PERADILAN NEGARA)</text>
+
+          <path d="M 145 140 L 145 162 L 115 162 L 115 180" fill="none" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+          <path d="M 295 140 L 295 162 L 325 162 L 325 180" fill="none" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+          <g class="svg-node" onclick="showSvgHint('Pengadilan Negeri berwenang atas sengketa bisnis konvensional (UU No. 49/2009) dengan hukum materiil KUHPerdata & KUHD. PN tidak berwenang memeriksa sengketa ekonomi syariah.')">
+            <rect x="18" y="182" width="194" height="108" rx="6" fill="var(--bg)" stroke="var(--outline-soft)" stroke-width="1.2"/>
+            <line x1="18" y1="184" x2="212" y2="184" stroke="var(--outline)" stroke-width="3"/>
+            <text x="115" y="208" text-anchor="middle" fill="var(--ink)" font-family="Libre Caslon Text, serif" font-size="14" font-weight="700">Pengadilan Negeri</text>
+            <text x="115" y="229" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">Bisnis Konvensional</text>
+            <text x="115" y="247" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">UU No. 49/2009</text>
+            <text x="115" y="268" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="11" font-weight="700">KUHPerdata &amp; KUHD</text>
+          </g>
+
+          <g class="svg-node" onclick="showSvgHint('Pengadilan Agama / Mahkamah Syar’iyah memegang kompetensi absolut tunggal atas litigasi ekonomi syariah pasca Putusan MK No. 93/PUU-X/2012, memedomani KHES & Fatwa DSN-MUI.')">
+            <rect x="228" y="182" width="194" height="108" rx="6" fill="var(--bg)" stroke="var(--outline-soft)" stroke-width="1.2"/>
+            <line x1="228" y1="184" x2="422" y2="184" stroke="var(--emerald)" stroke-width="3"/>
+            <text x="325" y="208" text-anchor="middle" fill="var(--emerald)" font-family="Libre Caslon Text, serif" font-size="14" font-weight="700">Pengadilan Agama / MS</text>
+            <text x="325" y="229" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">Kompetensi Absolut Syariah</text>
+            <text x="325" y="247" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">MK 93/PUU-X/2012</text>
+            <text x="325" y="268" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="11" font-weight="700">KHES &amp; Fatwa DSN-MUI</text>
+          </g>
+
+          <!-- Right Branch -->
+          <rect x="515" y="100" width="410" height="40" rx="5" fill="var(--surface-high)" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="720" y="125" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="12" font-weight="700">NON-LITIGASI (UU NO. 30/1999 &amp; ISHLAH)</text>
+
+          <path d="M 605 140 L 605 162 L 555 162 L 555 180" fill="none" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+          <path d="M 810 140 L 810 162 L 810 180" fill="none" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+          <g class="svg-node" onclick="showSvgHint('Jalur APS (Alternatif Penyelesaian Sengketa) mengedepankan win-win solution: musyawarah, mediasi perbankan/LAPS SJK, mediasi elektronik, hingga Binding Opinion.')">
+            <rect x="458" y="182" width="194" height="108" rx="6" fill="var(--bg)" stroke="var(--outline-soft)" stroke-width="1.2"/>
+            <line x1="458" y1="184" x2="652" y2="184" stroke="var(--outline)" stroke-width="3"/>
+            <text x="555" y="208" text-anchor="middle" fill="var(--ink)" font-family="Libre Caslon Text, serif" font-size="14" font-weight="700">APS &amp; Damai (Ishlah)</text>
+            <text x="555" y="229" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">Musyawarah &amp; Negosiasi</text>
+            <text x="555" y="247" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">Mediasi / LAPS SJK / E-Med</text>
+            <text x="555" y="268" text-anchor="middle" fill="var(--gold-dark)" font-family="Inter, sans-serif" font-size="11" font-weight="700">Binding Opinion (Ps. 1.8)</text>
+          </g>
+
+          <g class="svg-node" onclick="showSvgHint('Arbitrase Institusional menghasilkan putusan final and binding dalam maks. 180 hari (sidang tertutup). Eksekusi BANI melalui PN, sedangkan BASYARNAS-MUI melalui PA (daftar maks. 30 hari).')">
+            <rect x="668" y="182" width="274" height="108" rx="6" fill="var(--bg)" stroke="var(--outline-soft)" stroke-width="1.2"/>
+            <line x1="668" y1="184" x2="942" y2="184" stroke="var(--emerald)" stroke-width="3"/>
+            <text x="805" y="208" text-anchor="middle" fill="var(--ink)" font-family="Libre Caslon Text, serif" font-size="14" font-weight="700">Arbitrase Institusional</text>
+            <text x="805" y="229" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-size="11">BANI (Konvensional) → Eksekusi PN</text>
+            <text x="805" y="248" text-anchor="middle" fill="var(--emerald)" font-family="Inter, sans-serif" font-size="11" font-weight="700">BASYARNAS-MUI (Syariah) → Eksekusi PA</text>
+            <text x="805" y="268" text-anchor="middle" fill="var(--ink-muted)" font-family="Inter, sans-serif" font-size="11">Daftar ≤ 30 Hari (PERMA 3/2023)</text>
+          </g>
+        </svg>
+        <div class="svg-hint" id="svg-hint">Klik salah satu kotak pada diagram di atas untuk melihat ringkasan kewenangan dan dasar hukumnya.</div>
+      </div>
+
+      <!-- Interactive Forum Diagnostic Workbench -->
+      <div id="diagnostik-forum" class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Diagnostik Kompetensi Forum &amp; Eksekusi</h3>
+          <span class="stamp navy">Uji 5 Skenario Sengketa</span>
+        </div>
+        <p class="section-sub" style="margin: 0;">
+          Pilih skenario kasus di sebelah kiri untuk menguji forum mana yang berwenang memeriksa sengketa serta pengadilan mana yang berwenang menerbitkan <button type="button" class="term-ref" data-term="fiat-eksekusi">fiat eksekusi</button> atau memeriksa pembatalan putusan.
+        </p>
+        <div class="workbench-split">
+          <div class="scenario-list" role="tablist" aria-label="Pilihan Skenario Sengketa">
+            <button type="button" class="choice-btn active" onclick="selectDiagnostic(0)" id="diag-btn-0">
+              1. Pembiayaan Mudharabah dengan klausula ambigu “BASYARNAS-MUI atau Pengadilan Negeri”
+            </button>
+            <button type="button" class="choice-btn" onclick="selectDiagnostic(1)" id="diag-btn-1">
+              2. Sengketa pembiayaan bank syariah tanpa klausula arbitrase sama sekali
+            </button>
+            <button type="button" class="choice-btn" onclick="selectDiagnostic(2)" id="diag-btn-2">
+              3. Kontrak pengadaan logistik konvensional dengan klausula BANI yang sah
+            </button>
+            <button type="button" class="choice-btn" onclick="selectDiagnostic(3)" id="diag-btn-3">
+              4. Para pihak belum bersengketa, namun butuh tafsir mengikat atas pasal akad syariah
+            </button>
+            <button type="button" class="choice-btn" onclick="selectDiagnostic(4)" id="diag-btn-4">
+              5. Putusan Arbitrase Syariah Internasional yang dimohonkan pendaftaran di Indonesia
+            </button>
+          </div>
+          <div class="diagnostic-output" id="diagnostic-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 2: KOMPARASI BANI vs BASYARNAS & PROSEDUR EKSEKUSI
+         ======================================================================== -->
+    <section id="bagian-komparasi" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 02 · Ajudikasi Privat &amp; Kekuatan Eksekutorial</p>
+        <h2>Perbandingan Kelembagaan <button type="button" class="term-ref" data-term="bani">BANI</button> dan <button type="button" class="term-ref" data-term="basyarnas">BASYARNAS-MUI</button> serta Mekanisme Eksekusi Pasca PERMA No. 3 Tahun 2023</h2>
+        <p class="section-sub">
+          Arbitrase hanya lahir dari kesepakatan tertulis yang sah (Pasal 9 UU No. 30/1999) dan tetap bertahan meski perjanjian pokoknya berakhir atau batal (<button type="button" class="term-ref" data-term="separabilitas">Asas Separabilitas</button>, Pasal 10 huruf h).
+        </p>
+      </div>
+
+      <div class="action-bar" style="justify-content: space-between;">
+        <span class="kv-label">Filter Fokus Kolom Komparasi:</span>
+        <div class="filter-pills" role="group" aria-label="Filter Tabel Komparasi">
+          <button type="button" class="pill-btn active" onclick="filterCompTable('all', this)">Tampilkan Semua</button>
+          <button type="button" class="pill-btn" onclick="filterCompTable('bani', this)">Fokus BANI</button>
+          <button type="button" class="pill-btn" onclick="filterCompTable('basyarnas', this)">Fokus BASYARNAS-MUI</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table" id="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Dimensi Komparasi</th>
+              <th style="width: 39%;" class="col-bani">Badan Arbitrase Nasional Indonesia (BANI)</th>
+              <th style="width: 41%;" class="col-basyarnas">Badan Arbitrase Syariah Nasional (BASYARNAS-MUI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sejarah &amp; Kedudukan</strong></td>
+              <td class="col-bani">Lembaga arbitrase independen dan otonom untuk penyelesaian sengketa bisnis komersial nasional &amp; internasional serta fasilitasi mediasi.</td>
+              <td class="col-basyarnas">Berawal dari BAMUI, berubah menjadi BASYARNAS berdasarkan <strong>SK MUI No. Kep-09/MUI/XII/2003</strong> (24 Desember 2003) sebagai lembaga <button type="button" class="term-ref" data-term="hakam"><em>hakam</em></button> independen (20 Kantor Perwakilan per Jan 2021).</td>
+            </tr>
+            <tr>
+              <td><strong>Yurisdiksi Perkara</strong></td>
+              <td class="col-bani">Sengketa perdata/dagang konvensional yang dikuasai penuh para pihak (di luar pidana &amp; status keluarga) serta pemberian <button type="button" class="term-ref" data-term="binding-opinion"><em>binding opinion</em></button>.</td>
+              <td class="col-basyarnas">(1) Sengketa muamalah bidang perdagangan, keuangan, perbankan syariah, industri, jasa, &amp; bisnis syariah dengan mengutamakan <em>ishlah</em>; (2) Perdata lain yang tak bertentangan UU; (3) <em>Binding opinion</em> tanpa adanya sengketa.</td>
+            </tr>
+            <tr>
+              <td><strong>Hukum Materiil &amp; Acara</strong></td>
+              <td class="col-bani"><strong>UU No. 30 Tahun 1999</strong>, KUHPerdata/KUHD, serta Peraturan &amp; Prosedur Arbitrase BANI (Edisi 2022 &amp; Pembaruan <strong>Edisi 2025</strong>).</td>
+              <td class="col-basyarnas"><strong>Al-Qur’an, As-Sunnah, Ijma’</strong>, Fatwa DSN-MUI, KHES, UU No. 30/1999, serta <button type="button" class="term-ref" data-term="lex-specialis"><em>lex specialis</em></button> <strong>PER-01/BASYARNAS-MUI/XI/2021</strong> dan Kode Etik Arbiter.</td>
+            </tr>
+            <tr>
+              <td><strong>Kualifikasi &amp; Penunjukan Arbiter</strong></td>
+              <td class="col-bani">Arbiter tunggal atau majelis ganjil (3 orang). Penunjukan arbiter ketiga sebagai Ketua Panel Arbitrase menjadi kewenangan Ketua BANI.</td>
+              <td class="col-basyarnas">Menguasai hukum positif &amp; syariah, berpengalaman aktif <strong>minimal 15 tahun</strong>, bebas kepentingan finansial, dan bukan hakim, jaksa, panitera, atau pejabat peradilan.</td>
+            </tr>
+            <tr>
+              <td><strong>Durasi, Biaya &amp; Putusan</strong></td>
+              <td class="col-bani">Pemeriksaan tertutup maks. <strong>180 hari</strong> sejak majelis terbentuk; putusan maks. 30 hari setelah sidang ditutup. Tarif per 1 Jan 2026: pendaftaran Rp5.000.000 dan biaya arbitrase min. Rp20.000.000.</td>
+              <td class="col-basyarnas">Pendaftaran → Penetapan arbiter → Jawaban/<button type="button" class="term-ref" data-term="eksepsi-rekonvensi">eksepsi/rekonvensi</button> → Upaya damai (<em>ishlah</em>) &amp; pembuktian tertutup → Pengucapan putusan yang bersifat <button type="button" class="term-ref" data-term="final-binding"><em>final and binding</em></button>.</td>
+            </tr>
+            <tr>
+              <td><strong>Kamar Eksekutor &amp; Pembatalan</strong></td>
+              <td class="col-bani"><strong>Pengadilan Negeri</strong> (PN Jakarta Pusat untuk putusan arbitrase internasional konvensional) sesuai Pasal 2 ayat (1), 3 ayat (1), &amp; 7 ayat (1) PERMA 3/2023.</td>
+              <td class="col-basyarnas"><strong>Pengadilan Agama / Mahkamah Syar’iyah</strong> (PA Jakarta Pusat untuk arbitrase syariah internasional) sesuai Pasal 13 ayat (2) PERMA 14/2016 <button type="button" class="term-ref" data-term="juncto"><em>jo.</em></button> Pasal 2 ayat (2), 3 ayat (2), &amp; 7 ayat (2) PERMA 3/2023.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive 5-Stage Procedural Lifecycle Explorer -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Siklus Hidup Prosedural &amp; Risiko Pembatalan Putusan Arbitrase</h3>
+          <span class="stamp">UU No. 30/1999 &amp; PERMA No. 3/2023</span>
+        </div>
+        <div class="step-strip" role="tablist" aria-label="Tahapan Prosedural Arbitrase">
+          <button type="button" class="step-tab active" onclick="selectProcStep(0)" id="proc-tab-0">
+            <span class="step-num">Tahap 01</span>
+            <span class="step-title">Keabsahan Klausula &amp; Separabilitas</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectProcStep(1)" id="proc-tab-1">
+            <span class="step-num">Tahap 02</span>
+            <span class="step-title">Penunjukan Arbiter &amp; Sita Jaminan</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectProcStep(2)" id="proc-tab-2">
+            <span class="step-num">Tahap 03</span>
+            <span class="step-title">Sidang Tertutup ≤ 180 Hari</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectProcStep(3)" id="proc-tab-3">
+            <span class="step-num">Tahap 04</span>
+            <span class="step-title">Pendaftaran Wajib ≤ 30 Hari</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectProcStep(4)" id="proc-tab-4">
+            <span class="step-num">Tahap 05</span>
+            <span class="step-title">Eksekusi &amp; Alasan Pembatalan</span>
+          </button>
+        </div>
+        <div class="diagnostic-output" id="proc-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 3: STUDI KASUS MUDHARABAH & KERANGKA LEGAL OPINION
+         ======================================================================== -->
+    <section id="bagian-kasus" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 03 · Studi Kasus PjBL &amp; Kerangka <button type="button" class="term-ref" data-term="legal-opinion">Legal Opinion</button></p>
+        <h2>Sengketa <button type="button" class="term-ref" data-term="mudharabah">Akad Mudharabah</button> PT Barito Kapital Syariah melawan CV Borneo Agro Lestari</h2>
+        <p class="section-sub">
+          Kasus posisi pembiayaan investasi karet senilai Rp5 miliar (Akad No. 042/AKD-MDB/BKS-BAL/I/2025 tanggal 15 Januari 2025, tenor 24 bulan) yang diwarnai pengalihan dana ke bisnis batu bara, kelalaian gudang, serta sengketa klausula forum Pasal 18 ayat (2).
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <div class="panel-header-row">
+            <h3 class="panel-title">Rincian Aliran Dana, Pelanggaran, dan Klaim Materiil</h3>
+            <span class="stamp error">Total Tuntutan: Rp5.300.000.000</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="claimChart" aria-label="Grafik rincian klaim materiil dan dampak pelanggaran pada kasus Mudharabah"></canvas>
+          </div>
+          <p class="section-sub" style="margin: 0; font-size: 0.85rem;">
+            Sumber: Temuan Audit Investigatif Akuntan Independen (<button type="button" class="term-ref" data-term="kap">KAP</button>) Januari 2026 atas Akad Mudharabah No. 042/AKD-MDB/BKS-BAL/I/2025 (Nisbah 40% Shahibul Maal : 60% Mudharib).
+          </p>
+        </div>
+
+        <div class="side-note">
+          <p class="side-note-title">Tiga Temuan Kunci Audit Investigatif</p>
+          <ul class="clean-list">
+            <li>
+              <strong><button type="button" class="term-ref" data-term="taaddi">Ta’addi</button> / Penyimpangan Akad (Rp2,20 Miliar):</strong> Juli 2025, Direktur Mudharib memindahkan modal ke bisnis perdagangan batu bara afiliasi keluarga (PT Bara Kalimantan Mandiri) tanpa izin tertulis, melanggar Pasal 4 Akad, lalu gagal bayar.
+            </li>
+            <li>
+              <strong><button type="button" class="term-ref" data-term="taqshir">Taqshir</button> / Kelalaian Berat (Rp800 Juta):</strong> Oktober 2025, bahan baku karet di gudang Martapura rusak karena mengabaikan laporan atap bocor selama 3 bulan, mematikan mesin pengatur kelembapan, dan lalai memperpanjang asuransi <button type="button" class="term-ref" data-term="takaful"><em>takaful</em></button> (jatuh tempo Agustus 2025).
+            </li>
+            <li>
+              <strong>Penahanan Bagi Hasil &amp; <button type="button" class="term-ref" data-term="tawidh">Ta’widh</button> (Rp300 Juta):</strong> Dari sisa modal pabrik karet, Triwulan III 2025 membukukan laba bersih riil Rp600 juta namun bagian 40% Shahibul Maal (Rp240 juta) ditahan; ditambah biaya riil audit investigatif (<em>konsten/schade</em>) sebesar Rp60 juta.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Clause Inspector -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Bedah Klausula Forum yang Dipersengketakan (Pasal 18 ayat (2) Akad)</h3>
+          <span class="stamp">Uji <button type="button" class="term-ref" data-term="batal-demi-hukum">Batal Demi Hukum</button></span>
+        </div>
+        <blockquote class="clause-quote">
+          “Apabila perselisihan atau sengketa di antara Para Pihak tidak dapat diselesaikan secara musyawarah untuk mufakat dalam jangka waktu 30 (tiga puluh) hari, maka Para Pihak sepakat menyelesaikan sengketa tersebut melalui <span class="clause-valid">Badan Arbitrase Syariah Nasional Majelis Ulama Indonesia (BASYARNAS-MUI)</span> menurut Peraturan Prosedur BASYARNAS-MUI, <span class="clause-void">atau melalui Pengadilan Negeri Martapura</span>.”
+        </blockquote>
+        <div class="kv-grid">
+          <div class="kv-item">
+            <span class="kv-label">Dalil Termohon (Mudharib)</span>
+            <span class="kv-value">Menolak BASYARNAS-MUI dan meminta gugatan biasa di Pengadilan Negeri Martapura berdasarkan frasa akhir pasal.</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Status Konstitusional Frasa Akhir</span>
+            <span class="kv-value" style="color: var(--crimson);">Batal Demi Hukum — melanggar kompetensi absolut Peradilan Agama (MK 93/PUU-X/2012 &amp; kajian Hasima, 2020).</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Konsekuensi Mengikat (SEMA 2/2019)</span>
+            <span class="kv-value" style="color: var(--emerald);">Klausula BASYARNAS-MUI tetap sah dan mengikat penuh; pengadilan negeri wajib menolak memeriksa perkara (UU 30/1999).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Part Legal Opinion Workbench -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Kerangka Baku 6 Bagian Legal Opinion &amp; Daftar Periksa Penyusunan</h3>
+          <span class="stamp navy" id="lo-progress-badge">0 / 6 Bagian Selesai</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="lo-progress-bar"></div>
+        </div>
+
+        <div class="step-strip" role="tablist" aria-label="6 Bagian Legal Opinion">
+          <button type="button" class="step-tab active" onclick="selectLoSection(0)" id="lo-tab-0">
+            <span class="step-num">Bagian 1</span>
+            <span class="step-title">Heading &amp; Mandate</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectLoSection(1)" id="lo-tab-1">
+            <span class="step-num">Bagian 2</span>
+            <span class="step-title">Fakta Hukum</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectLoSection(2)" id="lo-tab-2">
+            <span class="step-num">Bagian 3</span>
+            <span class="step-title">3 Isu Hukum</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectLoSection(3)" id="lo-tab-3">
+            <span class="step-num">Bagian 4</span>
+            <span class="step-title">Dasar Hukum</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectLoSection(4)" id="lo-tab-4">
+            <span class="step-num">Bagian 5</span>
+            <span class="step-title">Analisis Hukum</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectLoSection(5)" id="lo-tab-5">
+            <span class="step-num">Bagian 6</span>
+            <span class="step-title">Kesimpulan &amp; Rekomendasi</span>
+          </button>
+        </div>
+
+        <div class="diagnostic-output" id="lo-detail" aria-live="polite"></div>
+
+        <div style="border-top: var(--hairline); padding-top: 1rem; display: grid; gap: 0.75rem;">
+          <span class="kv-label">Daftar Periksa Kesiapan Draf Kelompok (Tersimpan Otomatis di Browser)</span>
+          <div class="check-list" id="lo-checklist"></div>
+          <div style="display: grid; gap: 0.35rem;">
+            <label class="kv-label" for="lo-notes">Catatan Kunci Strategi Kelompok (Opsional)</label>
+            <textarea id="lo-notes" class="charter-textarea" rows="3" oninput="saveNotes(this.value)" placeholder="Catat poin argumentasi atau nomor bukti yang perlu diperkuat oleh tim kuasa hukum..."></textarea>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn-primary" onclick="exportSummary()">⬇ Ekspor Ringkasan Kerja (.txt)</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+            <span class="status-inline" id="save-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 4: SIMULASI PERSIDANGAN MINI ARBITRASE (150 MENIT) & RUBRIK
+         ======================================================================== -->
+    <section id="bagian-simulasi" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 04 · Praktik Persidangan Mini Arbitrase (150 Menit)</p>
+        <h2>Skenario 6 Tahap Sidang BASYARNAS-MUI, Timer Sidang Langsung, Pembagian Peran, dan Rubrik C6</h2>
+        <p class="section-sub">
+          Panduan operasional simulasi tatap muka Pertemuan Ke-15 untuk perkara <em>PT Barito Kapital Syariah (Pemohon) melawan CV Borneo Agro Lestari (Termohon)</em>.
+        </p>
+      </div>
+
+      <!-- 6 Stages + Live Courtroom Timer -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Alur Persidangan Mini Arbitrase (Total Durasi: 150 Menit)</h3>
+          <span class="stamp">PER-01/BASYARNAS-MUI/XI/2021</span>
+        </div>
+
+        <div class="step-strip" role="tablist" aria-label="Tahapan Sidang Mini">
+          <button type="button" class="step-tab active" onclick="selectSimStage(0)" id="sim-tab-0">
+            <span class="step-num">00–15 Menit</span>
+            <span class="step-title">1. Pembukaan &amp; Sidang Tertutup</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectSimStage(1)" id="sim-tab-1">
+            <span class="step-num">15–30 Menit</span>
+            <span class="step-title">2. Upaya Perdamaian (Ishlah)</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectSimStage(2)" id="sim-tab-2">
+            <span class="step-num">30–55 Menit</span>
+            <span class="step-title">3. Eksepsi &amp; Putusan Sela</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectSimStage(3)" id="sim-tab-3">
+            <span class="step-num">55–100 Menit</span>
+            <span class="step-title">4. Bukti Surat, Saksi &amp; Ahli</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectSimStage(4)" id="sim-tab-4">
+            <span class="step-num">100–125 Menit</span>
+            <span class="step-title">5. Closing &amp; Musyawarah</span>
+          </button>
+          <button type="button" class="step-tab" onclick="selectSimStage(5)" id="sim-tab-5">
+            <span class="step-num">125–150 Menit</span>
+            <span class="step-title">6. Putusan Akhir &amp; Evaluasi</span>
+          </button>
+        </div>
+
+        <!-- Live Courtroom Stage Timer -->
+        <div class="timer-bar" aria-label="Timer Sidang Interaktif">
+          <div>
+            <div class="kv-label" id="timer-stage-label">Timer Tahap 1 (Alokasi 15 Menit)</div>
+            <div class="timer-display" id="timer-display">15:00</div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn-primary" id="btn-timer-toggle" onclick="toggleTimer()">▶ Mulai</button>
+            <button type="button" class="btn-secondary" onclick="addTimerMinute()">+1 Menit</button>
+            <button type="button" class="btn-secondary" onclick="resetTimer()">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="diagnostic-output" id="sim-detail" aria-live="polite"></div>
+      </div>
+
+      <!-- 5 Roles Casting Table -->
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Komponen Peran</th>
+              <th style="width: 14%;">Komposisi</th>
+              <th style="width: 62%;">Tugas &amp; Alat Bukti dalam Simulasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Majelis Arbiter (<button type="button" class="term-ref" data-term="hakam"><em>Hakam</em></button>) &amp; Sekretaris Sidang</strong></td>
+              <td>3 Arbiter (Ganjil) + 1 Sekretaris</td>
+              <td>Memimpin sidang secara independen &amp; tertutup, memastikan bebas <button type="button" class="term-ref" data-term="hak-ingkar">hak ingkar</button>, menawarkan <em>ishlah</em>, memutus eksepsi kompetensi dan penetapan <button type="button" class="term-ref" data-term="sita-jaminan">sita jaminan</button> (<button type="button" class="term-ref" data-term="putusan-sela">Putusan Sela</button>), memeriksa bukti/saksi, serta membacakan Putusan Akhir berirah-irah <em>“DEMI KEADILAN BERDASARKAN KETUHANAN YANG MAHA ESA”</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tim Kuasa Hukum Pemohon (<em>Shahibul Maal</em>)</strong></td>
+              <td>3–4 Mahasiswa</td>
+              <td>Mewakili <strong>PT Barito Kapital Syariah</strong>. Mengajukan Permohonan Arbitrase &amp; sita jaminan dengan alat bukti: <strong>P-1</strong> Akad Mudharabah, <strong>P-2</strong> Agunan SHM No. 1148/Martapura, <strong>P-3</strong> Mutasi transfer Rp2,2 M ke bisnis batu bara, <strong>P-4</strong> Laporan Audit KAP Syariah, <strong>P-5</strong> Somasi &amp; Risalah Musyawarah.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tim Kuasa Hukum Termohon (<em>Mudharib</em>)</strong></td>
+              <td>3–4 Mahasiswa</td>
+              <td>Mewakili <strong>CV Borneo Agro Lestari</strong>. Mengajukan Jawaban &amp; Eksepsi Kompetensi (merujuk frasa PN Martapura pada Pasal 18 ayat (2)) dengan alat bukti: <strong>T-1</strong> Grafik Penurunan Harga Karet, <strong>T-2</strong> Data Cuaca/Curah Hujan, <strong>T-3</strong> Perjanjian dengan PT Bara Kalimantan Mandiri, <strong>T-4</strong> Laporan Internal.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Saksi Fakta &amp; Saksi Ahli</strong></td>
+              <td>4 Mahasiswa</td>
+              <td>(1) <strong>Auditor KAP Syariah</strong> (Saksi Pemohon); (2) <strong>Manajer Gudang Martapura</strong> (Saksi Termohon — menerangkan kondisi gudang &amp; instruksi pemadaman pengatur kelembapan); (3) <strong>Ahli Fiqh Muamalah</strong> (Fatwa DSN-MUI 07/2000); (4) <strong>Ahli Hukum Acara &amp; Arbitrase</strong> (MK 93/PUU-X/2012, UU 30/1999, PERMA 3/2023).</td>
+            </tr>
+            <tr>
+              <td><strong>5. Tim Observer &amp; Evaluator Kelas</strong></td>
+              <td>Mahasiswa Lainnya</td>
+              <td>Mencatat ketajaman argumentasi hukum kedua pihak, kecermatan pertimbangan Majelis Arbiter, dan menyampaikan catatan reflektif pada sesi penutup.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Rubric Self-Calculator -->
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">Kalkulator Evaluasi Diri Rubrik PjBL (Bobot 4% Nilai Akhir)</h3>
+          <div class="action-bar">
+            <span class="stamp positive" id="rubric-total-stamp">Proyeksi Nilai: 0 / 100</span>
+            <button type="button" class="btn-secondary" onclick="resetAllProgress(this)" id="reset-btn">Atur Ulang Progres</button>
+          </div>
+        </div>
+        <p class="section-sub" style="margin: 0;">
+          Pilih capaian tim Anda pada empat dimensi penilaian RPS di bawah ini untuk menghitung skor proyeksi (skala 0–100) serta kontribusi terhadap bobot 4% mata kuliah.
+        </p>
+        <div id="rubric-rows"></div>
+        <div class="kv-grid" style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius); border-top: var(--brass-rule);">
+          <div class="kv-item">
+            <span class="kv-label">Skor Akhir Tugas PjBL</span>
+            <span class="kv-value" id="rubric-score-val" style="font-family: var(--font-serif); font-size: 1.5rem;">0,0</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Kontribusi ke Nilai Akhir (Bobot 4%)</span>
+            <span class="kv-value" id="rubric-weight-val" style="font-family: var(--font-serif); font-size: 1.5rem;">0,00 poin</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Predikat Capaian Sub-CPMK 14</span>
+            <span class="kv-value" id="rubric-grade-val">Pilih semua dimensi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 5: KUIS CEPAT PEMAHAMAN (MINI QUIZ SUB-CPMK 14)
+         ======================================================================== -->
+    <section id="bagian-kuis" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 05 · Uji Pemahaman Mandiri</p>
+        <h2>Kuis Cepat Pemahaman Kasus &amp; Hukum Acara Arbitrase (Sub-CPMK 14)</h2>
+        <p class="section-sub">
+          Uji ketajaman analisis hukum Anda melalui 5 soal studi kasus berikut. Setiap jawaban langsung menampilkan rasionalisasi dasar hukumnya.
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="panel-header-row">
+          <h3 class="panel-title">5 Soal Evaluasi Cepat</h3>
+          <div class="action-bar">
+            <span class="stamp positive" id="quiz-score-badge">Skor: 0 / 5</span>
+            <button type="button" class="btn-secondary" onclick="resetQuiz()">↺ Ulangi Kuis</button>
+          </div>
+        </div>
+        <div id="quiz-container" style="display: grid; gap: 1rem;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 6: GLOSARIUM & CATATAN KAKI INTERAKTIF
+         ======================================================================== -->
+    <section id="bagian-glosarium" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 06 · Kamus Istilah Hukum, Syariah &amp; Singkatan</p>
+        <h2>Glosarium &amp; Catatan Kaki Interaktif</h2>
+        <p class="section-sub">
+          Penjelasan ringkas dan mudah dipahami atas istilah asing, bahasa Arab/syariah, istilah hukum acara, dan singkatan regulasi yang muncul sepanjang modul.
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="glossary-toolbar">
+          <input type="search" id="glossary-search" class="charter-input" style="max-width: 340px;" placeholder="Cari istilah, singkatan, atau kata kunci..." oninput="renderGlossary()">
+          <div class="filter-pills" id="glossary-filters" role="group" aria-label="Filter Kategori Glosarium">
+            <button type="button" class="pill-btn active" onclick="setGlossaryCat('all', this)">Semua</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Syariah & Arab', this)">Syariah &amp; Arab</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Hukum Acara', this)">Hukum Acara</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Singkatan & Regulasi', this)">Singkatan &amp; Regulasi</button>
+            <button type="button" class="pill-btn" onclick="setGlossaryCat('Istilah Asing/Latin', this)">Istilah Asing/Latin</button>
+          </div>
+        </div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BAGIAN 7: REFERENSI AKADEMIK & DOKUMEN HUKUM
+         ======================================================================== -->
+    <section id="bagian-referensi" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">Bagian 07 · Otoritas Ilmiah &amp; Sumber Hukum</p>
+        <h2>Daftar Referensi Akademik, Regulasi, dan Pustaka Utama RPS</h2>
+        <p class="section-sub">
+          Seluruh materi dan analisis dalam modul ini disusun dari 16 artikel jurnal bereputasi (Scopus &amp; SINTA dengan tautan DOI aktif), 15 instrumen regulasi/putusan pengadilan, serta 3 buku rujukan utama RPS Aspek Hukum dalam Bisnis (ES25020).
+        </p>
+      </div>
+
+      <details class="charter-details" open>
+        <summary>
+          <span>A. Regulasi, Putusan Pengadilan, Fatwa, dan Peraturan Prosedur Arbitrase (15 Sumber)</span>
+          <span class="stamp">Hukum Positif &amp; Syariah</span>
+        </summary>
+        <ol class="bib-list">
+          <li>Kitab Undang-Undang Hukum Perdata (KUHPerdata) dan Kitab Undang-Undang Hukum Dagang (KUHD).</li>
+          <li>Undang-Undang Republik Indonesia Nomor 30 Tahun 1999 tentang Arbitrase dan Alternatif Penyelesaian Sengketa.</li>
+          <li>Undang-Undang Republik Indonesia Nomor 7 Tahun 1989 tentang Peradilan Agama sebagaimana diubah dengan UU Nomor 3 Tahun 2006 dan UU Nomor 50 Tahun 2009.</li>
+          <li>Undang-Undang Republik Indonesia Nomor 21 Tahun 2008 tentang Perbankan Syariah.</li>
+          <li>Undang-Undang Republik Indonesia Nomor 48 Tahun 2009 tentang Kekuasaan Kehakiman (beserta UU Nomor 49 Tahun 2009 tentang Peradilan Umum).</li>
+          <li>Putusan Mahkamah Konstitusi Republik Indonesia Nomor 93/PUU-X/2012 tentang Pengujian UU Nomor 21 Tahun 2008.</li>
+          <li>Putusan Mahkamah Konstitusi Republik Indonesia Nomor 15/PUU-XII/2014 tentang Pengujian Penjelasan Pasal 70 UU Nomor 30 Tahun 1999.</li>
+          <li>Peraturan Mahkamah Agung Republik Indonesia Nomor 2 Tahun 2008 tentang Kompilasi Hukum Ekonomi Syariah (KHES).</li>
+          <li>Peraturan Mahkamah Agung Republik Indonesia Nomor 14 Tahun 2016 tentang Tata Cara Penyelesaian Perkara Ekonomi Syariah.</li>
+          <li>Peraturan Mahkamah Agung Republik Indonesia Nomor 3 Tahun 2023 tentang Tata Cara Penunjukan Arbiter oleh Pengadilan, Hak Ingkar, Pemeriksaan Permohonan Pelaksanaan dan Pembatalan Putusan Arbitrase (berlaku 17 Oktober 2023).</li>
+          <li>Surat Edaran Mahkamah Agung Republik Indonesia Nomor 2 Tahun 2019 (Rumusan Hukum Kamar Agama) serta dinamika yurisprudensi Putusan MA No. 159 K/Ag/2021 dan No. 175 K/Ag/2021.</li>
+          <li>Surat Keputusan Majelis Ulama Indonesia Nomor: Kep-09/MUI/XII/2003 tanggal 24 Desember 2003 tentang Badan Arbitrase Syariah Nasional (BASYARNAS).</li>
+          <li>Peraturan BASYARNAS-MUI Nomor: PER-01/BASYARNAS-MUI/XI/2021 tentang Tata Cara Penyelesaian Sengketa Ekonomi Syariah dan Kode Etik Arbiter BASYARNAS-MUI.</li>
+          <li>Peraturan dan Prosedur Arbitrase Badan Arbitrase Nasional Indonesia (BANI) Edisi Tahun 2022 dan Edisi Tahun 2025.</li>
+          <li>Fatwa Dewan Syariah Nasional-MUI Nomor: 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah (serta PBI No. 9/19/PBI/2007).</li>
+        </ol>
+      </details>
+
+      <details class="charter-details">
+        <summary>
+          <span>B. Artikel Jurnal Ilmiah Terindeks Scopus &amp; SINTA (16 Artikel · Tautan DOI Aktif)</span>
+          <span class="stamp navy">Lihat Daftar Lengkap</span>
+        </summary>
+        <ol class="bib-list">
+          <li>Faizun, A. (2021). Penyelesaian Sengketa Akad Musyarakah Di Badan Arbitrase Syariah Nasional (Analisis Putusan Basyarnas Yogyakarta No X/Tahun 2017). <em>Al-Ahkam: Jurnal Ilmu Syari’ah dan Hukum</em>, 6(2), 195–212. <a class="doi-link" href="https://doi.org/10.22515/alahkam.v6i2.3864" target="_blank" rel="noopener noreferrer">DOI: 10.22515/alahkam.v6i2.3864 ↗</a></li>
+          <li>Fariana, A. (2016). Peran Strategis Pengadilan Agama Dalam Penyelesaian Sengketa Ekonomi Syariah. <em>AL-IHKAM: Jurnal Hukum &amp; Pranata Sosial</em>, 10(2), 228–251. <a class="doi-link" href="https://doi.org/10.19105/al-ihkam.v10i2.720" target="_blank" rel="noopener noreferrer">DOI: 10.19105/al-ihkam.v10i2.720 ↗</a></li>
+          <li>Hamzah, M., Susylawati, E., Hariyanto, E., Zahid, M., Haryanto, R., &amp; Masrufah, M. (2026). The Transformation of Electronic Mediation: A Legal Innovation in the Sharia Economic Dispute Resolution. <em>JURIS (Jurnal Ilmiah Syariah)</em>, 25(1), 15–27. <a class="doi-link" href="https://doi.org/10.31958/juris.v25i1.15856" target="_blank" rel="noopener noreferrer">DOI: 10.31958/juris.v25i1.15856 ↗</a></li>
+          <li>Hariyanto, E., &amp; Hamzah, M. (2022). Bibliometric Analysis of the Development of Islamic Economic Dispute Resolution Research in Indonesia. <em>JURIS (Jurnal Ilmiah Syariah)</em>, 21(2), 221–233. <a class="doi-link" href="https://doi.org/10.31958/juris.v21i2.6997" target="_blank" rel="noopener noreferrer">DOI: 10.31958/juris.v21i2.6997 ↗</a></li>
+          <li>Hasima, R. (2020). Implikasi Hukum Terhadap Akad yang Memuat Klausula Penyelesaian Sengketa Perbankan Syariah Melalui Pengadilan Negeri Pasca Putusan Mahkamah Konstitusi Nomor 93/PUU-X/2012. <em>SASI</em>, 26(3), 286–298. <a class="doi-link" href="https://doi.org/10.47268/sasi.v26i3.247" target="_blank" rel="noopener noreferrer">DOI: 10.47268/sasi.v26i3.247 ↗</a></li>
+          <li>Labanieh, M. F., Hussain, M. A., &amp; Mahdzir, N. (2021). The Regulatory Framework Governing Traditional Arbitration in Resolving Islamic Banking Disputes in Malaysia: The Time for Change. <em>Jurnal Hukum Novelty</em>, 12(2), 137–152. <a class="doi-link" href="https://doi.org/10.26555/novelty.v12i2.a20791" target="_blank" rel="noopener noreferrer">DOI: 10.26555/novelty.v12i2.a20791 ↗</a></li>
+          <li>Lahilote, H. S., &amp; Adam, M. F. (2021). Eksistensi Basyarnas Dalam Penyelesaian Sengketa Perbankan Syariah Di Indonesia. <em>Al-‘Aqdu: Journal of Islamic Economics Law</em>, 1(2), 96–103. <a class="doi-link" href="https://doi.org/10.30984/ajiel.v1i2.1808" target="_blank" rel="noopener noreferrer">DOI: 10.30984/ajiel.v1i2.1808 ↗</a></li>
+          <li>Najib, A. (2019). Kepastian Hukum Eksekusi dan Pembatalan Putusan Arbitrase Syariah dalam Perspektif Politik Hukum. <em>Jurnal Hukum IUS QUIA IUSTUM</em>, 26(3), 565–584. <a class="doi-link" href="https://doi.org/10.20885/iustum.vol26.iss3.art7" target="_blank" rel="noopener noreferrer">DOI: 10.20885/iustum.vol26.iss3.art7 ↗</a></li>
+          <li>Pratama, K. J. (2022). Urgensi Penerapan Online Hybrid Arbitration pada Badan Arbitrase Nasional Indonesia (BANI) Sebagai Model Alternatif Penyelesaian Sengketa Bisnis Internasional di Indonesia pada Masa Pandemi Covid-19. <em>Mimbar Hukum</em>, 34(2), 452–475. <a class="doi-link" href="https://doi.org/10.22146/mh.v34i2.4344" target="_blank" rel="noopener noreferrer">DOI: 10.22146/mh.v34i2.4344 ↗</a></li>
+          <li>Ramadhan, M. S., Hadi, B. K., Raharjo, D. G., Arfa, M. F. A., &amp; Saputra, M. A. (2024). Dispute Resolution of Mudharabah Contract Financing Through Basyarnas. <em>Jurnal Justisia Ekonomika: Magister Hukum Ekonomi Syariah</em>, 8(1), 975–987. <a class="doi-link" href="https://doi.org/10.30651/justeko.v8i1.21285" target="_blank" rel="noopener noreferrer">DOI: 10.30651/justeko.v8i1.21285 ↗</a></li>
+          <li>Rosidah, Z. N., &amp; Mahfiana, L. (2020). Efektivitas Penerapan Prinsip-Prinsip Syariah dalam Penyelesaian Sengketa Ekonomi Syariah di Badan Arbitrase Syariah Nasional (Basyarnas). <em>TAWAZUN: Journal of Sharia Economic Law</em>, 3(1), 15–30. <a class="doi-link" href="https://doi.org/10.21043/tawazun.v3i1.7529" target="_blank" rel="noopener noreferrer">DOI: 10.21043/tawazun.v3i1.7529 ↗</a></li>
+          <li>Saepullah, U. (2022). Legal Certainty of Arbitration in the Settlement of Islamic Economic Civil Cases in the Perspective of Positive Law in Indonesia. <em>Al-‘Adalah</em>, 19(2), 261–290. <a class="doi-link" href="https://doi.org/10.24042/adalah.v19i2.14384" target="_blank" rel="noopener noreferrer">DOI: 10.24042/adalah.v19i2.14384 ↗</a></li>
+          <li>Situmorang, M. (2017). Pelaksanaan Putusan Arbitrase Nasional di Indonesia. <em>Jurnal Penelitian Hukum De Jure</em>, 17(4), 309–320. <a class="doi-link" href="https://doi.org/10.30641/dejure.2017.v17.309-320" target="_blank" rel="noopener noreferrer">DOI: 10.30641/dejure.2017.v17.309-320 ↗</a></li>
+          <li>Syita, M. (2021). Peran Vital Basyarnas Dalam Penyelesaian Sengketa Bisnis Syariah. <em>Indonesian Journal of Law and Islamic Law</em>, 3(2), 160–177. <a class="doi-link" href="https://doi.org/10.35719/ijl.v3i2.129" target="_blank" rel="noopener noreferrer">DOI: 10.35719/ijl.v3i2.129 ↗</a></li>
+          <li>Taufiki, M., Darsyah, R., &amp; Ridha, M. (2022). The Use of Maxims (Al-Qawa’id Al-Usuliyyah Wa Al-Fiqhiyyah) in Legal Argumentation of Sharia Economic Court Decisions in Indonesia. <em>Al-Ihkam: Jurnal Hukum dan Pranata Sosial</em>, 17(1), 165–188. <a class="doi-link" href="https://doi.org/10.19105/al-Ihkam.v17i1.6070" target="_blank" rel="noopener noreferrer">DOI: 10.19105/al-Ihkam.v17i1.6070 ↗</a></li>
+          <li>Uzma, U. (2017). Pelaksanaan atau Eksekusi Putusan Badan Arbitrase Syariah Nasional (Basyarnas) Sebagai Kewenangan Pengadilan Agama. <em>Jurnal Hukum &amp; Pembangunan</em>, 43(3), 362–380. <a class="doi-link" href="https://doi.org/10.21143/jhp.vol43.no3.1496" target="_blank" rel="noopener noreferrer">DOI: 10.21143/jhp.vol43.no3.1496 ↗</a></li>
+        </ol>
+      </details>
+
+      <details class="charter-details">
+        <summary>
+          <span>C. Pustaka Utama Rujukan RPS (3 Buku)</span>
+          <span class="stamp">Literatur Dasar</span>
+        </summary>
+        <ol class="bib-list">
+          <li>Silondae, A. A., &amp; Ilyas, W. B. <em>Pokok-Pokok Hukum Bisnis</em>. Jakarta: Salemba Empat.</li>
+          <li>Akbar, A., &amp; Fariana, A. (2010). <em>Aspek Hukum Ekonomi dan Bisnis</em>. Jakarta: Mitra Wacana Media.</li>
+          <li>Mardani. <em>Hukum Bisnis Syariah</em>. Jakarta: Kencana.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Modul Interaktif Aspek Hukum dalam Bisnis (ES25020)</strong> · Prodi Ekonomi Syariah, STIT Darul Hijrah Martapura<br>
+    Tim Pengampu: Daffa Aulia Ramadhan, M.E. &amp; Hery Irawan, M.E. · Siap GitHub Pages (Mandiri &amp; Tanpa Ketergantungan Server).
+  </footer>
+
+  <!-- Non-Intrusive Floating Footnote Popover -->
+  <div class="footnote-popover" id="footnote-popover" role="dialog" aria-modal="false" aria-label="Penjelasan Istilah">
+    <div class="pop-head">
+      <span class="stamp" id="pop-cat">Kategori</span>
+      <button type="button" class="pop-close" onclick="closePopover()" aria-label="Tutup catatan kaki">&times;</button>
+    </div>
+    <h4 class="pop-title" id="pop-title">Istilah</h4>
+    <p class="pop-exp" id="pop-exp"></p>
+    <p class="pop-desc" id="pop-desc"></p>
+    <a href="#bagian-glosarium" class="pop-link" id="pop-link" onclick="jumpToGlossary(event)">Lihat detail di Glosarium Lengkap ↓</a>
+  </div>
+
+  <!-- Floating Return to Reading Position Pill -->
+  <button type="button" class="return-pill" id="return-pill" onclick="returnToReadingPosition()">
+    ← Kembali ke posisi baca
+  </button>
+
+  <!-- Floating Back to Top -->
+  <button type="button" class="back-to-top" id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Kembali ke atas">
+    ↑
+  </button>
+
+  <script>
+    /* ==========================================================================
+       DATA: GLOSSARY (38 ENTRIES)
+       ========================================================================== */
+    const GLOSSARY = {
+      'sub-cpmk': { cat: 'Singkatan & Regulasi', term: 'Sub-CPMK (C6)', exp: 'Sub-Capaian Pembelajaran Mata Kuliah — Taksonomi Bloom C6', desc: 'Target kompetensi perkuliahan tingkat tertinggi (Mencipta/Create), di mana mahasiswa merancang solusi hukum, Legal Opinion, dan simulasi sidang nyata.' },
+      'pjbl': { cat: 'Istilah Asing/Latin', term: 'PjBL', exp: 'Project-Based Learning', desc: 'Model pembelajaran berbasis proyek nyata yang menghasilkan produk konkret seperti opini hukum (Legal Opinion) dan praktik persidangan mini.' },
+      'aps': { cat: 'Singkatan & Regulasi', term: 'APS', exp: 'Alternatif Penyelesaian Sengketa', desc: 'Mekanisme penyelesaian sengketa di luar pengadilan negara melalui konsultasi, negosiasi, mediasi, konsiliasi, atau penilaian ahli (UU No. 30/1999).' },
+      'bani': { cat: 'Singkatan & Regulasi', term: 'BANI', exp: 'Badan Arbitrase Nasional Indonesia', desc: 'Lembaga arbitrase independen di Indonesia yang menangani penyelesaian sengketa bisnis komersial konvensional nasional maupun internasional.' },
+      'basyarnas': { cat: 'Singkatan & Regulasi', term: 'BASYARNAS-MUI', exp: 'Badan Arbitrase Syariah Nasional – Majelis Ulama Indonesia', desc: 'Lembaga arbitrase syariah independen (dahulu BAMUI) yang memutus sengketa muamalah dan ekonomi syariah berdasarkan prinsip syariah dan hukum positif.' },
+      'perma': { cat: 'Singkatan & Regulasi', term: 'PERMA', exp: 'Peraturan Mahkamah Agung', desc: 'Peraturan yang diterbitkan Mahkamah Agung untuk mengisi kekosongan hukum acara peradilan, seperti PERMA 2/2008 (KHES), PERMA 14/2016, dan PERMA 3/2023.' },
+      'sema': { cat: 'Singkatan & Regulasi', term: 'SEMA', exp: 'Surat Edaran Mahkamah Agung', desc: 'Pedoman resmi Mahkamah Agung bagi hakim di seluruh Indonesia untuk menyamakan tafsir hukum, misalnya SEMA No. 2 Tahun 2019 (Kamar Agama).' },
+      'kompetensi-absolut': { cat: 'Hukum Acara', term: 'Kompetensi Absolut', exp: 'Kewenangan Mutlak Lingkungan Peradilan', desc: 'Kewenangan mengadili berdasarkan jenis perkara dan lingkungan peradilan (PN vs PA). Bersifat mutlak dan tidak dapat diubah oleh kesepakatan kontrak.' },
+      'choice-of-forum': { cat: 'Istilah Asing/Latin', term: 'Choice of Forum', exp: 'Pilihan Forum Penyelesaian Sengketa', desc: 'Klausula dalam kontrak yang menentukan pengadilan atau lembaga arbitrase mana yang dipilih para pihak jika kelak terjadi perselisihan.' },
+      'wanprestasi': { cat: 'Hukum Acara', term: 'Wanprestasi', exp: 'Cidera Janji / Ingkar Janji', desc: 'Keadaan ketika salah satu pihak dalam perjanjian tidak melaksanakan kewajibannya, terlambat melaksanakannya, atau melanggar larangan dalam akad.' },
+      'kuhperdata': { cat: 'Singkatan & Regulasi', term: 'KUHPerdata & KUHD', exp: 'Kitab Undang-Undang Hukum Perdata & Hukum Dagang', desc: 'Kodifikasi hukum perdata dan dagang konvensional yang menjadi rujukan utama Pengadilan Negeri dalam memeriksa sengketa bisnis umum.' },
+      'fiqh-muamalah': { cat: 'Syariah & Arab', term: 'Fiqh Muamalah', exp: 'Hukum Interaksi Ekonomi & Bisnis Islam', desc: 'Cabang ilmu fikih yang mengatur hubungan keperdataan antarmanusia, khususnya transaksi jual beli, kerja sama modal, utang-piutang, dan penyelesaian sengketa harta.' },
+      'ishlah': { cat: 'Syariah & Arab', term: 'Ishlah / Al-Sulh', exp: 'Perdamaian dalam Syariah', desc: 'Upaya mendamaikan pihak yang bersengketa secara sukarela dan adil (QS. Al-Hujurat: 9) agar hubungan bisnis tetap terjaga tanpa permusuhan.' },
+      'tahkim': { cat: 'Syariah & Arab', term: 'Tahkim', exp: 'Arbitrase dalam Hukum Islam', desc: 'Penyerahan penyelesaian sengketa oleh para pihak kepada pihak ketiga yang adil dan ahli (hakam/arbiter) untuk diputus secara mengikat (QS. An-Nisa: 35).' },
+      'maqashid': { cat: 'Syariah & Arab', term: 'Maqashid Syariah', exp: 'Tujuan Luhur Hukum Islam', desc: 'Tujuan utama disyariatkannya hukum Islam, antara lain menegakkan keadilan (‘adalah) dan melindungi harta benda secara sah (hifz al-mal).' },
+      'laps-sjk': { cat: 'Singkatan & Regulasi', term: 'LAPS SJK', exp: 'Lembaga Alternatif Penyelesaian Sengketa Sektor Jasa Keuangan', desc: 'Lembaga non-litigasi terintegrasi di bawah pengawasan OJK untuk menyelesaikan sengketa konsumen dengan lembaga jasa keuangan (bank, asuransi, pembiayaan).' },
+      'binding-opinion': { cat: 'Istilah Asing/Latin', term: 'Binding Opinion', exp: 'Pendapat Hukum yang Mengikat', desc: 'Tafsir resmi dari lembaga arbitrase (BANI/BASYARNAS) atas pasal perjanjian atas permintaan bersama para pihak, meski sengketa belum terjadi (Pasal 1 angka 8 PERMA 3/2023).' },
+      'khes': { cat: 'Singkatan & Regulasi', term: 'KHES', exp: 'Kompilasi Hukum Ekonomi Syariah', desc: 'Pedoman hukum materiil ekonomi syariah yang disahkan melalui PERMA No. 2 Tahun 2008 sebagai rujukan hakim Pengadilan Agama.' },
+      'dsn-mui': { cat: 'Singkatan & Regulasi', term: 'DSN-MUI', exp: 'Dewan Syariah Nasional – Majelis Ulama Indonesia', desc: 'Lembaga resmi MUI yang menerbitkan fatwa-fatwa syariah sebagai standar kepatuhan produk keuangan dan bisnis syariah di Indonesia.' },
+      'hakam': { cat: 'Syariah & Arab', term: 'Hakam', exp: 'Arbiter / Juru Damai Syariah', desc: 'Orang yang ahli hukum syariah dan positif, independen, serta berintegritas yang ditunjuk untuk mendamaikan dan memutus sengketa di BASYARNAS-MUI.' },
+      'lex-specialis': { cat: 'Istilah Asing/Latin', term: 'Lex Specialis', exp: 'Hukum Khusus Mengesampingkan Hukum Umum', desc: 'Asas hukum bahwa aturan yang lebih khusus (seperti Peraturan Prosedur BASYARNAS-MUI) didahulukan penerapannya dibanding aturan umum.' },
+      'final-binding': { cat: 'Istilah Asing/Latin', term: 'Final and Binding', exp: 'Final dan Mengikat Para Pihak', desc: 'Sifat putusan arbitrase (Pasal 60 UU 30/1999) yang langsung berkekuatan hukum tetap begitu diucapkan sehingga tidak dapat diajukan banding atau kasasi.' },
+      'separabilitas': { cat: 'Hukum Acara', term: 'Asas Separabilitas', exp: 'Kemandirian Klausula Arbitrase (Pasal 10 huruf h UU 30/1999)', desc: 'Prinsip bahwa perjanjian arbitrase berdiri terpisah dan tetap sah meski perjanjian pokoknya berakhir, dipersengketakan, atau dinyatakan batal.' },
+      'akta-kompromis': { cat: 'Hukum Acara', term: 'Akta Kompromis', exp: 'Perjanjian Arbitrase Pasca Sengketa', desc: 'Perjanjian arbitrase tertulis yang baru dibuat setelah sengketa timbul. Wajib memuat unsur kumulatif Pasal 9 ayat (3) UU 30/1999 agar tidak batal demi hukum.' },
+      'eksepsi-rekonvensi': { cat: 'Hukum Acara', term: 'Eksepsi & Rekonvensi', exp: 'Tangkisan Prosedural & Gugatan Balik', desc: 'Eksepsi adalah keberatan atas kewenangan/formalitas gugatan sebelum masuk pokok perkara; Rekonvensi adalah gugatan balik yang diajukan Termohon kepada Pemohon.' },
+      'sita-jaminan': { cat: 'Hukum Acara', term: 'Sita Jaminan', exp: 'Conservatoir Beslag', desc: 'Tindakan hukum menyita sementara aset Termohon selama sidang berlangsung agar aset tidak dialihkan sebelum putusan dieksekusi (Pasal 29 PERMA 3/2023).' },
+      'fiat-eksekusi': { cat: 'Hukum Acara', term: 'Fiat Eksekusi', exp: 'Perintah Pelaksanaan Putusan (Exequatur)', desc: 'Penetapan resmi Ketua PN/PA yang memerintahkan pelaksanaan paksa putusan arbitrase apabila pihak yang kalah tidak melaksanakannya secara sukarela.' },
+      'derden-verzet': { cat: 'Istilah Asing/Latin', term: 'Derden Verzet & Non-Executable', exp: 'Perlawanan Pihak Ketiga & Amar Tak Dapat Dieksekusi', desc: 'Hambatan eksekusi di lapangan: Derden Verzet adalah keberatan pihak ketiga yang merasa memiliki objek sitaan; Non-Executable adalah putusan yang secara teknis sulit dijalankan.' },
+      'mudharabah': { cat: 'Syariah & Arab', term: 'Akad Mudharabah', exp: 'Kerja Sama Modal (Shahibul Maal) & Pengelola (Mudharib)', desc: 'Akad bagi hasil di mana pemilik modal (Shahibul Maal) menyerahkan modal (Ra’sul Maal) 100% kepada pengelola (Mudharib) dengan porsi keuntungan (Nisbah) yang disepakati.' },
+      'yad-al-amanah': { cat: 'Syariah & Arab', term: 'Yad al-Amanah', exp: 'Tangan Amanah / Kepercayaan', desc: 'Prinsip bahwa pengelola modal (Mudharib) memegang dana sebagai amanah dan tidak menanggung kerugian usaha, KECUALI jika terbukti melampaui batas (ta’addi) atau lalai (taqshir).' },
+      'taaddi': { cat: 'Syariah & Arab', term: 'Ta’addi', exp: 'Melampaui Batas / Penyimpangan Akad', desc: 'Tindakan sengaja pengelola yang melanggar batasan perjanjian, seperti memindahkan modal pabrik karet ke bisnis batu bara tanpa izin tertulis.' },
+      'taqshir': { cat: 'Syariah & Arab', term: 'Taqshir', exp: 'Kelalaian Berat', desc: 'Sikap abai terhadap kewajiban penjagaan wajar, seperti membiarkan atap gudang bocor 3 bulan, mematikan pengatur kelembapan, dan lalai memperpanjang asuransi.' },
+      'tawidh': { cat: 'Syariah & Arab', term: 'Ta’widh', exp: 'Ganti Rugi Biaya Riil (Konsten / Schade)', desc: 'Penggantian kerugian nyata yang benar-benar dikeluarkan akibat kelalaian lawan (seperti biaya audit Rp60 juta). Diperbolehkan syariah karena bukan bunga/riba.' },
+      'takaful': { cat: 'Syariah & Arab', term: 'Takaful', exp: 'Asuransi Syariah (Tolong-Menolong)', desc: 'Skema perlindungan risiko berbasis prinsip saling menanggung (ta’awun) tanpa unsur riba, gharar (ketidakjelasan), dan maysir (judi).' },
+      'shm': { cat: 'Singkatan & Regulasi', term: 'SHM', exp: 'Sertifikat Hak Milik', desc: 'Bukti kepemilikan hak atas tanah yang terkuat dan terpenuh di Indonesia, yang dalam kasus ini dijadikan agunan pembiayaan senilai Rp6,50 miliar.' },
+      'legal-opinion': { cat: 'Istilah Asing/Latin', term: 'Legal Opinion', exp: 'Opini / Pendapat Hukum Tertulis', desc: 'Dokumen analisis hukum profesional yang disusun konsultan hukum untuk menjawab isu hukum klien secara objektif beserta rekomendasi langkah strategis.' },
+      'putusan-sela': { cat: 'Hukum Acara', term: 'Putusan Sela', exp: 'Putusan Antara Sebelum Pokok Perkara', desc: 'Putusan yang dijatuhkan Majelis Arbiter di tengah persidangan untuk memutus eksepsi kompetensi atau permohonan sita jaminan sebelum pemeriksaan pokok perkara.' },
+      'hak-ingkar': { cat: 'Hukum Acara', term: 'Hak Ingkar', exp: 'Hak Menolak Arbiter', desc: 'Hak para pihak untuk meminta penggantian arbiter apabila terdapat bukti kuat adanya konflik kepentingan atau hubungan kekeluargaan/finansial dengan pihak lawan.' },
+      'batal-demi-hukum': { cat: 'Hukum Acara', term: 'Batal Demi Hukum', exp: 'Null and Void (Dianggap Tidak Pernah Ada)', desc: 'Status hukum suatu klausula atau perjanjian yang sejak awal tidak memiliki kekuatan mengikat karena bertentangan dengan undang-undang atau kompetensi absolut.' },
+      'juncto': { cat: 'Istilah Asing/Latin', term: 'jo. (Juncto)', exp: 'Berhubungan dengan / Dihubungkan dengan', desc: 'Istilah Latin dalam penulisan hukum untuk menghubungkan satu pasal atau peraturan dengan peraturan lain yang saling berkaitan erat.' },
+      'pbi': { cat: 'Singkatan & Regulasi', term: 'PBI', exp: 'Peraturan Bank Indonesia', desc: 'Regulasi yang diterbitkan Bank Indonesia sebagai otoritas moneter/perbankan, seperti PBI No. 9/19/PBI/2007 tentang Pelaksanaan Prinsip Syariah.' },
+      'kap': { cat: 'Singkatan & Regulasi', term: 'KAP', exp: 'Kantor Akuntan Publik', desc: 'Badan usaha jasa akuntansi independen yang melakukan audit investigatif atas aliran dana dan laporan keuangan dalam sengketa bisnis.' }
+    };
+
+    /* ==========================================================================
+       DATA: DIAGNOSTICS, PROC STEPS, LEGAL OPINION, SIMULATION, RUBRIC, QUIZ
+       ========================================================================== */
+    const DIAGNOSTICS = [
+      {
+        badge: 'Sengketa Syariah + Klausula Hibrida', badgeClass: 'error',
+        title: 'Klausula Ganda “BASYARNAS-MUI atau Pengadilan Negeri” Tidak Sah di Ujung Frasa',
+        summary: 'Berdasarkan Putusan MK Nomor 93/PUU-X/2012, kebebasan berakad tidak dapat menggeser kompetensi absolut Peradilan Agama ke Pengadilan Negeri. Frasa penunjukan Pengadilan Negeri batal demi hukum, sehingga pilihan forum yang sah dan mengikat tersisa pada jalur non-litigasi BASYARNAS-MUI (SEMA No. 2 Tahun 2019).',
+        forum: 'BASYARNAS-MUI (Arbitrase Syariah)',
+        materiil: 'Al-Qur’an, As-Sunnah, KHES & Fatwa DSN-MUI',
+        eksekutor: 'Pengadilan Agama setempat (Pasal 2 ayat (2) PERMA 3/2023)',
+        status: 'Pengadilan Negeri wajib menolak memeriksa perkara'
+      },
+      {
+        badge: 'Litigasi Ekonomi Syariah', badgeClass: 'positive',
+        title: 'Kompetensi Absolut Tunggal Pengadilan Agama / Mahkamah Syar’iyah',
+        summary: 'Tanpa adanya perjanjian arbitrase tertulis yang sah, sengketa perbankan atau bisnis syariah diselesaikan melalui peradilan negara dalam lingkungan Peradilan Agama berdasarkan Pasal 49 huruf (i) UU No. 3/2006 jo. Putusan MK No. 93/PUU-X/2012. Berlaku bagi badan usaha atau pihak yang menundukkan diri pada prinsip syariah.',
+        forum: 'Pengadilan Agama / Mahkamah Syar’iyah',
+        materiil: 'PERMA No. 2/2008 (KHES) & Fatwa DSN-MUI',
+        eksekutor: 'Pengadilan Agama (Hukum Acara: PERMA 14/2016)',
+        status: 'Gugatan di Pengadilan Negeri akan dinyatakan tidak berwenang absolut'
+      },
+      {
+        badge: 'Arbitrase Bisnis Konvensional', badgeClass: 'navy',
+        title: 'Kompetensi BANI dengan Eksklusivitas Penuh Terhadap Pengadilan Negeri',
+        summary: 'Karena terdapat perjanjian arbitrase tertulis yang sah menunjuk BANI, Pengadilan Negeri tidak berwenang mengadili sengketa para pihak sesuai UU No. 30 Tahun 1999. Pemeriksaan dilakukan tertutup paling lama 180 hari menurut Peraturan Prosedur BANI (Edisi 2022/2025).',
+        forum: 'Badan Arbitrase Nasional Indonesia (BANI)',
+        materiil: 'KUHPerdata, KUHD & UU No. 30/1999',
+        eksekutor: 'Pengadilan Negeri (Pasal 2 ayat (1) & 3 ayat (1) PERMA 3/2023)',
+        status: 'Putusan bersifat final and binding (tanpa banding/kasasi)'
+      },
+      {
+        badge: 'Pendapat Hukum Mengikat', badgeClass: '',
+        title: 'Binding Opinion Lembaga Arbitrase Sebelum Sengketa Terjadi',
+        summary: 'Berdasarkan UU No. 30 Tahun 1999 jo. Pasal 1 angka 8 PERMA No. 3 Tahun 2023, BANI maupun BASYARNAS-MUI berwenang memberikan pendapat hukum yang mengikat atas permintaan bersama para pihak mengenai penafsiran suatu ketentuan dalam perjanjian atau akad meski belum ada sengketa.',
+        forum: 'BASYARNAS-MUI (Akad Syariah) / BANI (Konvensional)',
+        materiil: 'Isi Akad, KHES/Fatwa DSN-MUI atau KUHPerdata',
+        eksekutor: 'Mengikat para pihak secara kontraktual dan prosedural',
+        status: 'Mencegah eskalasi sengketa menjadi perkara litigasi'
+      },
+      {
+        badge: 'Arbitrase Syariah Internasional', badgeClass: 'positive',
+        title: 'Kamar Khusus Pendaftaran Putusan Arbitrase Syariah Internasional',
+        summary: 'PERMA No. 3 Tahun 2023 memisahkan secara tegas kamar pendaftaran putusan arbitrase internasional. Putusan Arbitrase Syariah Internasional tidak lagi didaftarkan di PN Jakarta Pusat, melainkan diserahkan kepada Panitera Pengadilan Agama Jakarta Pusat.',
+        forum: 'Pengadilan Agama Jakarta Pusat',
+        materiil: 'Pasal 7 ayat (2) PERMA No. 3 Tahun 2023',
+        eksekutor: 'Ketua Pengadilan Agama Jakarta Pusat',
+        status: 'Putusan konvensional internasional tetap ke PN Jakarta Pusat (Pasal 7 ayat (1))'
+      }
+    ];
+
+    const PROC_STEPS = [
+      {
+        tag: 'Pasal 9 & Pasal 10 huruf h UU No. 30/1999',
+        title: 'Keabsahan Perjanjian Arbitrase & Asas Separabilitas',
+        body: 'Kewenangan arbitrase lahir dari kesepakatan tertulis, baik berupa klausula arbitrase sebelum sengketa maupun perjanjian tersendiri setelah sengketa (akta kompromis). Apabila dibuat setelah sengketa timbul, Pasal 9 ayat (3) mensyaratkan muatan kumulatif dan imperatif (masalah sengketa, identitas lengkap para pihak, identitas arbiter/majelis, dll.); jika dilanggar, perjanjian batal demi hukum (Pasal 9 ayat (4)). Berdasarkan Asas Separabilitas (Pasal 10 huruf h), perjanjian arbitrase tidak menjadi batal akibat berakhirnya atau batalnya perjanjian pokok, meninggalnya pihak, kepailitan, atau novasi. Namun, yurisprudensi MA (Putusan No. 159 K/Ag/2021 dan No. 175 K/Ag/2021) mengingatkan pentingnya merumuskan klausula secara spesifik dan definitif agar terhindar dari konflik yurisdiksi.'
+      },
+      {
+        tag: 'Pasal 4 & Pasal 29 PERMA No. 3 Tahun 2023',
+        title: 'Penunjukan Arbiter oleh Pengadilan & Sita Jaminan Selama Sidang',
+        body: 'Apabila para pihak tidak mencapai kesepakatan memilih arbiter, salah satu pihak dapat memohon kepada Ketua Pengadilan (PN untuk umum, PA untuk syariah) untuk menunjuk arbiter atau majelis arbitrase. Permohonan wajib diputus paling lambat 14 hari sejak diterima dan bersifat final tanpa upaya hukum apa pun (Pasal 4 ayat (1), (3), (4)). Selama pemeriksaan berlangsung, jika arbiter menerbitkan penetapan sita jaminan, penetapan tersebut didaftarkan oleh arbiter ke Pengadilan dan permohonan pelaksanaannya diajukan ke PN atau PA yang berwenang (Pasal 29 ayat (1) dan (2)).'
+      },
+      {
+        tag: 'Pasal 27, Pasal 48 ayat (1), & Pasal 60 UU No. 30/1999',
+        title: 'Sidang Tertutup Maksimal 180 Hari & Putusan Final and Binding',
+        body: 'Seluruh pemeriksaan perkara arbitrase di BANI maupun BASYARNAS-MUI berlangsung tertutup untuk umum dan putusannya tidak dipublikasikan di direktori terbuka pengadilan (Pasal 27), menjaga kerahasiaan data korporasi dan reputasi usaha. Pemeriksaan wajib diselesaikan paling lama 180 hari sejak arbiter atau majelis terbentuk (hanya dapat diperpanjang atas persetujuan para pihak, Pasal 33 & Pasal 48 ayat (2)). Begitu putusan diucapkan, sifatnya langsung final and binding (Pasal 60)—tertutup dari upaya banding maupun kasasi.'
+      },
+      {
+        tag: 'Pasal 59 UU No. 30/1999 jo. Pasal 6 PERMA No. 3/2023',
+        title: 'Kewajiban Pendaftaran Putusan dalam Tenggat 30 Hari',
+        body: 'Karena lembaga arbitrase tidak memiliki perangkat juru sita, lembar asli atau salinan autentik putusan wajib didaftarkan oleh arbiter atau kuasanya kepada Panitera PN (untuk arbitrase konvensional) atau Panitera PA/Mahkamah Syar’iyah (untuk arbitrase syariah) melalui kepaniteraan gugatan paling lambat 30 hari terhitung sejak tanggal putusan diucapkan. Sesuai Pasal 6 ayat (7) PERMA No. 3/2023 jo. Pasal 59 ayat (4) UU No. 30/1999, terlampauinya tenggat 30 hari mengakibatkan putusan tidak dapat didaftarkan dan tidak dapat dilaksanakan oleh pengadilan.'
+      },
+      {
+        tag: 'Pasal 70 UU 30/1999 jo. MK 15/PUU-XII/2014 & Pasal 24–27 PERMA 3/2023',
+        title: 'Fiat Eksekusi 30 Hari, Hambatan Lapangan, dan 3 Alasan Pembatalan',
+        body: 'Apabila pihak kalah tidak melaksanakan putusan secara sukarela, pihak menang memohon perintah eksekusi kepada Ketua PN/PA untuk diterbitkan selambat-lambatnya 30 hari sejak registrasi (di lapangan perlu diantisipasi perlawanan tereksekusi, derden verzet, amar non-executable, atau barang milik negara). Upaya hukum pembatalan putusan hanya dapat diajukan atas 3 alasan limitatif: (a) dokumen diakui/dinyatakan palsu setelah putusan; (b) ditemukan dokumen menentukan yang sengaja disembunyikan lawan; atau (c) tipu muslihat pihak dalam pemeriksaan—yang pasca Putusan MK 15/PUU-XII/2014 tidak lagi disyaratkan harus dibuktikan dengan putusan pidana terlebih dahulu. Arbiter tidak boleh dijadikan pihak (Pasal 24 ayat (6)), dan putusan pengadilan yang mengabulkan pembatalan dapat dimohonkan banding ke Mahkamah Agung (Pasal 27 ayat (1)). Catatan kritis akademik: rumusan Pasal 26 ayat (1) PERMA 3/2023 yang menghitung 30 hari sejak permohonan dibacakan dinilai berpotensi mereformulasi Pasal 72 ayat (3) UU 30/1999.'
+      }
+    ];
+
+    const LO_SECTIONS = [
+      { kicker: 'Bagian 1 dari 6 · Heading & Mandate', title: 'Kepala Dokumen & Identitas Opini Hukum', body: 'Memuat identitas Kantor Konsultan Hukum Syariah mahasiswa, tanggal penyusunan, klasifikasi kerahasiaan dokumen (Rahasia / Confidential), tujuan penerima resmi (Kepada Yth. Direksi PT Barito Kapital Syariah di Banjarbaru), serta perihal yang tegas: Opini Hukum atas Sengketa Wanprestasi Akad Pembiayaan Mudharabah Nomor: 042/AKD-MDB/BKS-BAL/I/2025 dan Rekomendasi Pemilihan Jalur Penyelesaian Sengketa.' },
+      { kicker: 'Bagian 2 dari 6 · Statement of Legal Facts', title: 'Ringkasan Fakta Hukum Kronologis', body: 'Menyajikan secara runtut: (a) Akad Mudharabah tanggal 15 Januari 2025 senilai Rp5.000.000.000 untuk periode 24 bulan dengan nisbah 40:60, pembatasan objek usaha di Pasal 4, serta ketentuan yad al-amanah dan agunan SHM No. 1148/Martapura (Rp6,5 M) di Pasal 9; (b) temuan audit Januari 2026 berupa pengalihan dana Rp2,2 M ke bisnis batu bara, kerusakan karet Rp800 juta akibat gudang bocor & tidak adanya asuransi takaful, laba Triwulan III Rp600 juta yang bagian 40%-nya (Rp240 juta) ditahan, serta biaya audit Rp60 juta; (c) kegagalan musyawarah 30 hari pada Februari 2026 dan klaim sepihak Mudharib atas frasa PN Martapura di Pasal 18 ayat (2).' },
+      { kicker: 'Bagian 3 dari 6 · Legal Issues', title: 'Rumusan Tiga Pertanyaan Hukum Utama', body: '(1) Apakah tindakan CV Borneo Agro Lestari memenuhi unsur ta’addi, taqshir, dan pelanggaran kesepakatan menurut Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 dan KHES sehingga wajib mengembalikan seluruh modal, membayar bagi hasil tertunggak, mengganti biaya riil (ta’widh), dan menyerahkan agunan untuk dieksekusi? (2) Bagaimana keabsahan frasa “atau melalui Pengadilan Negeri Martapura” dalam Pasal 18 ayat (2) pasca Putusan MK No. 93/PUU-X/2012 dan SEMA No. 2 Tahun 2019? (3) Antara Pengadilan Agama dan BASYARNAS-MUI, forum manakah yang berwenang dan paling menguntungkan secara hukum acara maupun eksekusi berdasarkan UU No. 30/1999, PERMA No. 14/2016, dan PERMA No. 3/2023?' },
+      { kicker: 'Bagian 4 dari 6 · Legal & Sharia Authorities', title: 'Inventarisasi Dasar Hukum Positif dan Syariah', body: 'Mengelompokkan rujukan menjadi tiga lapis otoritas: (1) Dalil Syariah & Fatwa: QS. Al-Hujurat: 9, QS. An-Nisa: 35, Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 Bagian Ketiga, dan PERMA No. 2/2008 (KHES); (2) Undang-Undang & Putusan MK: KUHPerdata, UU No. 30/1999 (Pasal 1 angka 1, 10, 27, 48, 59, 60, 70), Pasal 49 huruf (i) UU No. 3/2006, Pasal 55 UU No. 21/2008 jo. Putusan MK No. 93/PUU-X/2012 dan MK No. 15/PUU-XII/2014; (3) Regulasi MA & Arbitrase: PERMA No. 14/2016 (Pasal 13 ayat (2)), PERMA No. 3/2023 (Pasal 1 angka 8, 2 ayat (2), 3 ayat (2), 6, 24, 25, 29), SEMA No. 2/2019, dan PER-01/BASYARNAS-MUI/XI/2021.' },
+      { kicker: 'Bagian 5 dari 6 · Legal Analysis', title: 'Analisis Hukum Komprehensif Atas Ketiga Isu', body: 'Isu 1: Pengecualian sifat amanah Mudharabah terpenuhi karena ta’addi (transfer Rp2,2 M melanggar Pasal 4) dan taqshir (pembiaran gudang & polis takaful kedaluwarsa), sedangkan biaya audit Rp60 juta sah ditagih sebagai ta’widh (kerugian nyata/konsten, bukan bunga), sehingga total Rp5,30 miliar wajib dibayar dan SHM No. 1148/Martapura sah dilikuidasi. Isu 2: Frasa “atau melalui Pengadilan Negeri Martapura” batal demi hukum karena melanggar kompetensi absolut PA (MK 93/PUU-X/2012; Hasima, 2020), meninggalkan BASYARNAS-MUI sebagai klausula non-litigasi yang sah (SEMA 2/2019). Isu 3: BASYARNAS-MUI paling menguntungkan karena tertutup (Pasal 27), cepat maks. 180 hari (Pasal 48), tersedia sita jaminan terdaftar di PA Martapura (Pasal 29 PERMA 3/2023), final and binding (Pasal 60), serta eksekutorial di PA Martapura dengan pendaftaran ≤ 30 hari (PERMA 14/2016 & PERMA 3/2023).' },
+      { kicker: 'Bagian 6 dari 6 · Conclusion & Actionable Recommendations', title: 'Kesimpulan dan Langkah Strategis Konkret', body: 'Menyimpulkan bahwa PT Barito Kapital Syariah berada pada posisi hukum yang kuat, kemudian merekomendasikan tiga langkah aksi: (1) menolak secara tertulis tuntutan CV Borneo Agro Lestari untuk berperkara di Pengadilan Negeri Martapura; (2) segera mendaftarkan Surat Permohonan Arbitrase ke Sekretariat BASYARNAS-MUI sesuai PER-01/BASYARNAS-MUI/XI/2021 disertai permohonan penetapan sita jaminan atas pabrik SHM No. 1148/Martapura; dan (3) mengawal pendaftaran putusan ke Kepaniteraan Gugatan Pengadilan Agama Martapura sebelum melampaui tenggat waktu 30 hari sejak tanggal putusan diucapkan.' }
+    ];
+
+    const LO_CHECKLIST_ITEMS = [
+      'Identitas Kantor Hukum, klasifikasi Rahasia, tujuan Direksi PT Barito Kapital Syariah, dan perihal tercantum lengkap.',
+      'Kronologi akad 15 Jan 2025, pembatasan Pasal 4, ketentuan agunan Pasal 9, dan tiga temuan audit Rp5,30 miliar terurai akurat.',
+      'Tiga Rumusan Isu Hukum mencakup tanggung jawab Mudharib, status frasa PN Martapura, dan komparasi PA vs BASYARNAS-MUI.',
+      'Seluruh otoritas kunci dikutip tepat (Fatwa DSN-MUI 07/2000, KHES, UU 30/1999, MK 93/PUU-X/2012, PERMA 14/2016, PERMA 3/2023, SEMA 2/2019).',
+      'Analisis membedakan tegas antara ta’widh (biaya riil audit Rp60 juta) dengan bunga terlarang, serta membuktikan batalnya frasa PN Martapura.',
+      'Rekomendasi memuat penolakan PN Martapura, pendaftaran permohonan + sita jaminan di BASYARNAS-MUI, dan kawal daftar putusan ≤ 30 hari di PA Martapura.'
+    ];
+
+    const SIM_STAGES = [
+      { dur: 15, tag: 'Menit 00–15 · Durasi 15 Menit', title: 'Tahap 1: Pembukaan Sidang, Pemeriksaan Kuasa & Pernyataan Sidang Tertutup', body: 'Ketua Majelis Arbiter membuka persidangan dengan lafaz Basmalah, memeriksa identitas para pihak dan surat kuasa khusus Kuasa Pemohon serta Kuasa Termohon, memastikan tidak adanya tuntutan hak ingkar terhadap independensi Majelis Arbiter, serta menyatakan sidang dibuka dan tertutup untuk umum berdasarkan Pasal 27 UU No. 30 Tahun 1999 jo. PER-01/BASYARNAS-MUI/XI/2021.' },
+      { dur: 15, tag: 'Menit 15–30 · Durasi 15 Menit', title: 'Tahap 2: Upaya Perdamaian Wajib (Ishlah) oleh Majelis Arbiter', body: 'Sesuai prinsip utama BASYARNAS-MUI, Ketua Majelis mengupayakan perdamaian (ishlah) antara PT Barito Kapital Syariah dan CV Borneo Agro Lestari serta mengingatkan bahwa bila tercapai kesepakatan, akan dibuat Akta Perdamaian yang didaftarkan ke Pengadilan Agama agar memiliki hak eksekutorial. Karena Pemohon menuntut pengembalian penuh modal yang diselewengkan sedangkan Termohon menolak mengembalikan Rp2,2 miliar yang macet di bisnis batu bara, ishlah dinyatakan gagal dan sidang berlanjut.' },
+      { dur: 25, tag: 'Menit 30–55 · Durasi 25 Menit', title: 'Tahap 3: Pembacaan Permohonan, Eksepsi Kompetensi & Putusan Sela', body: 'Kuasa Pemohon membacakan Surat Permohonan Arbitrase dan permohonan sita jaminan atas pabrik SHM No. 1148/Martapura. Kuasa Termohon membacakan Jawaban yang memuat Eksepsi Kompetensi (menunjuk frasa PN Martapura pada Pasal 18 ayat (2)) dan bantahan pokok perkara. Setelah replik singkat Pemohon, Majelis Arbiter menjatuhkan Putusan Sela: (a) menolak eksepsi Termohon berdasarkan Putusan MK No. 93/PUU-X/2012; (b) menyatakan BASYARNAS-MUI berwenang memeriksa perkara; dan (c) mengabulkan penetapan sita jaminan SHM No. 1148/Martapura untuk didaftarkan ke PA Martapura (Pasal 29 PERMA No. 3/2023).' },
+      { dur: 45, tag: 'Menit 55–100 · Durasi 45 Menit', title: 'Tahap 4: Pemeriksaan Alat Bukti Surat, Saksi Fakta & Pendapat Ahli', body: 'Majelis memeriksa alat bukti tertulis Pemohon (P-1 s.d. P-5) dan Termohon (T-1 s.d. T-4). Selanjutnya diperiksa bergantian: Saksi Fakta Pemohon (Auditor KAP Syariah), Saksi Fakta Termohon (Manajer Gudang Martapura), Ahli Fiqh Muamalah, dan Ahli Hukum Acara Arbitrase. Kuasa Pemohon dan Majelis menggali pengakuan atas transfer tanpa izin Rp2,2 miliar (ta’addi), pemadaman mesin kelembapan gudang & kelalaian premi takaful (taqshir), serta laba Triwulan III Rp600 juta yang tidak dilaporkan.' },
+      { dur: 25, tag: 'Menit 100–125 · Durasi 25 Menit', title: 'Tahap 5: Penyampaian Kesimpulan Lisan (Closing) & Musyawarah Majelis', body: 'Kuasa Pemohon dan Kuasa Termohon menyampaikan kesimpulan akhir secara lisan (closing statement) merangkum fakta persidangan dan dasar hukumnya. Ketua Majelis kemudian menutup tahap pembuktian dan memimpin musyawarah tertutup di antara ketiga anggota Majelis Arbiter untuk merumuskan pertimbangan hukum positif, pertimbangan syariah, dan amar putusan.' },
+      { dur: 25, tag: 'Menit 125–150 · Durasi 25 Menit', title: 'Tahap 6: Pembacaan Putusan Akhir BASYARNAS-MUI & Evaluasi Reflektif Dosen', body: 'Majelis membacakan Putusan Arbitrase Syariah berkepala “DEMI KEADILAN BERDASARKAN KETUHANAN YANG MAHA ESA” dengan amar: (1) mengabulkan permohonan Pemohon; (2) menyatakan Termohon terbukti melakukan wanprestasi, ta’addi, dan taqshir; (3) menghukum Termohon membayar Rp5.300.000.000 (modal Rp5 M + bagi hasil Rp240 jt + biaya riil audit Rp60 jt) serta menetapkan likuidasi SHM No. 1148/Martapura bila tidak dibayar sukarela; dan (4) memerintahkan pendaftaran putusan ke Panitera PA Martapura paling lambat 30 hari sejak diucapkan (Pasal 59 UU 30/1999 jo. Pasal 2 ayat (2) & Pasal 6 PERMA 3/2023). Ditutup evaluasi akademik Dosen Pengampu.' }
+    ];
+
+    const RUBRIC_CRITERIA = [
+      { id: 'substansi', label: '1. Ketepatan Substansi Legal Opinion & Berkas Simulasi', weight: 0.40, desc: 'Keutuhan pemahaman kompetensi absolut PA (MK 93/PUU-X/2012), UU 30/1999, PERMA 3/2023, dan Fatwa DSN-MUI 07/2000.' },
+      { id: 'analisis', label: '2. Analisis & Ketajaman Logika Strategi', weight: 0.30, desc: 'Ketepatan komparasi Litigasi vs BASYARNAS-MUI, rincian klaim Rp5,30 miliar, dan forum eksekusi putusan.' },
+      { id: 'performa', label: '3. Presentasi & Performa Simulasi Sidang Mini', weight: 0.20, desc: 'Penguasaan fakta, intonasi, interaksi persidangan, dan kemandirian dari catatan.' },
+      { id: 'profesional', label: '4. Kerapian, Keterbacaan & Sikap Profesional', weight: 0.10, desc: 'Kerapian format dokumen, ketepatan waktu pengumpulan, kerja sama tim, dan etika sidang.' }
+    ];
+
+    const RUBRIC_TIERS = [
+      { label: 'Sangat Baik', range: '80–100', score: 90 },
+      { label: 'Baik', range: '70–79', score: 75 },
+      { label: 'Cukup', range: '60–69', score: 65 },
+      { label: 'Kurang', range: '< 60', score: 50 }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: '1. Pasca Putusan MK No. 93/PUU-X/2012, bagaimana status hukum frasa “atau melalui Pengadilan Negeri Martapura” pada Pasal 18 ayat (2) Akad Mudharabah?',
+        opts: [
+          'Tetap sah karena disepakati kedua belah pihak berdasarkan asas kebebasan berkontrak.',
+          'Batal demi hukum karena melanggar kompetensi absolut Peradilan Agama, sehingga forum yang mengikat tersisa BASYARNAS-MUI.',
+          'Membatalkan seluruh Akad Mudharabah termasuk kewajiban pengembalian modal Rp5 miliar.'
+        ],
+        ans: 1,
+        why: 'Kompetensi absolut tidak dapat disimpangi oleh kontrak. Frasa PN Martapura batal demi hukum, sedangkan klausula BASYARNAS-MUI tetap sah dan mengikat (MK 93/PUU-X/2012 jo. SEMA 2/2019).'
+      },
+      {
+        q: '2. Apa konsekuensi hukum apabila Putusan BASYARNAS-MUI didaftarkan ke Panitera Pengadilan Agama Martapura pada hari ke-35 sejak diucapkan?',
+        opts: [
+          'Putusan tetap dapat dieksekusi setelah membayar denda keterlambatan administrasi.',
+          'Putusan otomatis beralih menjadi kewenangan Pengadilan Negeri.',
+          'Putusan tidak dapat didaftarkan dan tidak dapat dilaksanakan (dieksekusi) oleh pengadilan.'
+        ],
+        ans: 2,
+        why: 'Sesuai Pasal 59 ayat (4) UU No. 30/1999 jo. Pasal 6 ayat (7) PERMA No. 3/2023, tenggat pendaftaran 30 hari bersifat mutlak; lewat batas tersebut putusan kehilangan daya eksekutorialnya.'
+      },
+      {
+        q: '3. Mengapa biaya audit investigatif Rp60 juta sah ditagih oleh PT Barito Kapital Syariah menurut prinsip syariah?',
+        opts: [
+          'Karena dikategorikan sebagai ta’widh (ganti rugi biaya riil / konsten) akibat kelalaian Mudharib, bukan bunga/riba.',
+          'Karena dihitung dari persentase bunga keterlambatan harian.',
+          'Karena semua biaya operasional bank otomatis menjadi tanggungan nasabah.'
+        ],
+        ans: 0,
+        why: 'Dalam prinsip syariah dan Fatwa DSN-MUI, ganti rugi atas kerugian nyata yang benar-benar dikeluarkan (ta’widh) diperbolehkan, berbeda dengan denda/bunga berbasis persentase waktu.'
+      },
+      {
+        q: '4. Menurut Pasal 7 ayat (2) PERMA No. 3 Tahun 2023, ke manakah Putusan Arbitrase Syariah Internasional wajib didaftarkan di Indonesia?',
+        opts: [
+          'Panitera Pengadilan Negeri Jakarta Pusat.',
+          'Panitera Pengadilan Agama Jakarta Pusat.',
+          'Sekretariat Jenderal Kementerian Hukum dan HAM.'
+        ],
+        ans: 1,
+        why: 'PERMA No. 3/2023 memisahkan kamar pendaftaran internasional: arbitrase konvensional ke PN Jakarta Pusat (Pasal 7 ayat (1)), sedangkan arbitrase syariah internasional ke PA Jakarta Pusat (Pasal 7 ayat (2)).'
+      },
+      {
+        q: '5. Apa makna Asas Separabilitas dalam Pasal 10 huruf h UU No. 30 Tahun 1999?',
+        opts: [
+          'Perjanjian arbitrase otomatis gugur jika perjanjian pokoknya berakhir atau dipersengketakan.',
+          'Majelis arbiter harus memisahkan sidang Pemohon dan Termohon di ruangan berbeda.',
+          'Perjanjian arbitrase berdiri mandiri dan tetap berlaku meski perjanjian pokoknya berakhir atau batal.'
+        ],
+        ans: 2,
+        why: 'Asas Separabilitas menjaga agar forum arbitrase tetap berwenang memeriksa sengketa mengenai sah atau batalnya perjanjian pokok itu sendiri.'
+      }
+    ];
+
+    /* ==========================================================================
+       STATE MANAGEMENT (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = 'es25020_sengketa_bisnis_v2';
+    let appState = {
+      theme: 'light',
+      footnotesMinimal: false,
+      diagIndex: 0,
+      procIndex: 0,
+      loIndex: 0,
+      simIndex: 0,
+      checklist: [false, false, false, false, false, false],
+      notes: '',
+      rubricScores: { substansi: null, analisis: null, performa: null, profesional: null }
+    };
+
+    let claimChartInstance = null;
+    let activeGlossCat = 'all';
+    let activePopoverTerm = null;
+    let savedScrollY = null;
+    let quizAnswers = {};
+
+    // Timer state
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+          if (!Array.isArray(appState.checklist) || appState.checklist.length !== 6) {
+            appState.checklist = [false, false, false, false, false, false];
+          }
+        }
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       THEME & FOOTNOTE HIGHLIGHT TOGGLES
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = appState.theme === 'dark' ? '☀️' : '🌙';
+      initClaimChart();
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      persistState();
+    }
+
+    function applyFootnoteMode() {
+      document.body.classList.toggle('footnotes-minimal', appState.footnotesMinimal);
+      const btn = document.getElementById('btn-toggle-footnotes');
+      if (btn) btn.classList.toggle('active-toggle', !appState.footnotesMinimal);
+    }
+
+    function toggleFootnoteHighlight() {
+      appState.footnotesMinimal = !appState.footnotesMinimal;
+      applyFootnoteMode();
+      persistState();
+    }
+
+    /* ==========================================================================
+       NON-INTRUSIVE FOOTNOTE POPOVER & GLOSSARY JUMP
+       ========================================================================== */
+    function numberInlineTerms() {
+      const refs = document.querySelectorAll('.term-ref');
+      const seen = {};
+      let counter = 1;
+      refs.forEach(el => {
+        const key = el.dataset.term;
+        if (!GLOSSARY[key]) return;
+        if (!seen[key]) seen[key] = counter++;
+        if (!el.querySelector('sup')) {
+          const sup = document.createElement('sup');
+          sup.textContent = seen[key];
+          el.appendChild(sup);
+        }
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPopover(el, key);
+        });
+      });
+    }
+
+    function openPopover(anchorEl, key) {
+      const data = GLOSSARY[key];
+      if (!data) return;
+      activePopoverTerm = key;
+
+      document.getElementById('pop-cat').textContent = data.cat;
+      document.getElementById('pop-title').textContent = data.term;
+      document.getElementById('pop-exp').textContent = data.exp;
+      document.getElementById('pop-desc').textContent = data.desc;
+
+      const pop = document.getElementById('footnote-popover');
+      pop.classList.add('open');
+
+      if (window.innerWidth > 640) {
+        const rect = anchorEl.getBoundingClientRect();
+        const popW = Math.min(370, window.innerWidth - 24);
+        let left = rect.left + (rect.width / 2) - (popW / 2);
+        left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+        let top = rect.bottom + 10;
+        if (top + 230 > window.innerHeight) {
+          top = Math.max(64, rect.top - 220);
+        }
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+      }
+    }
+
+    function closePopover() {
+      const pop = document.getElementById('footnote-popover');
+      if (pop) pop.classList.remove('open');
+    }
+
+    function jumpToGlossary(e) {
+      e.preventDefault();
+      if (!activePopoverTerm) return;
+      savedScrollY = window.scrollY;
+      closePopover();
+
+      // Ensure glossary filter shows all so target card is visible
+      activeGlossCat = 'all';
+      const searchEl = document.getElementById('glossary-search');
+      if (searchEl) searchEl.value = '';
+      document.querySelectorAll('#glossary-filters .pill-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderGlossary();
+
+      const targetCard = document.getElementById(`gloss-${activePopoverTerm}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.add('pulse-highlight');
+        setTimeout(() => targetCard.classList.remove('pulse-highlight'), 2400);
+      }
+
+      const pill = document.getElementById('return-pill');
+      if (pill) pill.classList.add('show');
+    }
+
+    function returnToReadingPosition() {
+      if (savedScrollY !== null) {
+        window.scrollTo({ top: savedScrollY, behavior: 'smooth' });
+        savedScrollY = null;
+      }
+      const pill = document.getElementById('return-pill');
+      if (pill) pill.classList.remove('show');
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('footnote-popover');
+      if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.term-ref')) {
+        closePopover();
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopover(); });
+
+    /* ==========================================================================
+       INTERACTIVE SECTIONS
+       ========================================================================== */
+    function showSvgHint(text) {
+      const el = document.getElementById('svg-hint');
+      if (el) el.textContent = text;
+    }
+
+    function filterCompTable(mode, btn) {
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.col-bani').forEach(el => el.classList.toggle('col-dimmed', mode === 'basyarnas'));
+      document.querySelectorAll('.col-basyarnas').forEach(el => el.classList.toggle('col-dimmed', mode === 'bani'));
+    }
+
+    function selectDiagnostic(idx) {
+      appState.diagIndex = idx;
+      for (let i = 0; i < DIAGNOSTICS.length; i++) {
+        const b = document.getElementById(`diag-btn-${i}`);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const item = DIAGNOSTICS[idx] || DIAGNOSTICS[0];
+      document.getElementById('diagnostic-output').innerHTML = `
+        <div><span class="stamp ${item.badgeClass}">${item.badge}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${item.title}</h4>
+        <p style="margin:0;">${item.summary}</p>
+        <div class="kv-grid">
+          <div class="kv-item"><span class="kv-label">Forum Berwenang</span><span class="kv-value">${item.forum}</span></div>
+          <div class="kv-item"><span class="kv-label">Hukum Materiil</span><span class="kv-value">${item.materiil}</span></div>
+          <div class="kv-item"><span class="kv-label">Eksekutor / Pembatalan</span><span class="kv-value">${item.eksekutor}</span></div>
+          <div class="kv-item"><span class="kv-label">Status Hukum</span><span class="kv-value">${item.status}</span></div>
+        </div>`;
+      persistState();
+    }
+
+    function selectProcStep(idx) {
+      appState.procIndex = idx;
+      for (let i = 0; i < PROC_STEPS.length; i++) {
+        const t = document.getElementById(`proc-tab-${i}`);
+        if (t) t.classList.toggle('active', i === idx);
+      }
+      const s = PROC_STEPS[idx] || PROC_STEPS[0];
+      document.getElementById('proc-detail').innerHTML = `
+        <div><span class="stamp navy">${s.tag}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${s.title}</h4>
+        <p style="margin:0;">${s.body}</p>`;
+      persistState();
+    }
+
+    function selectLoSection(idx) {
+      appState.loIndex = idx;
+      for (let i = 0; i < LO_SECTIONS.length; i++) {
+        const t = document.getElementById(`lo-tab-${i}`);
+        if (t) t.classList.toggle('active', i === idx);
+      }
+      const s = LO_SECTIONS[idx] || LO_SECTIONS[0];
+      document.getElementById('lo-detail').innerHTML = `
+        <div><span class="stamp">${s.kicker}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${s.title}</h4>
+        <p style="margin:0;">${s.body}</p>`;
+      persistState();
+    }
+
+    function renderChecklist() {
+      const listEl = document.getElementById('lo-checklist');
+      let completed = 0;
+      listEl.innerHTML = LO_CHECKLIST_ITEMS.map((text, i) => {
+        const checked = Boolean(appState.checklist[i]);
+        if (checked) completed++;
+        return `<label class="check-item ${checked ? 'checked' : ''}" for="chk-lo-${i}">
+          <input type="checkbox" id="chk-lo-${i}" ${checked ? 'checked' : ''} onchange="toggleChecklist(${i}, this.checked)">
+          <span>${text}</span>
+        </label>`;
+      }).join('');
+      document.getElementById('lo-progress-badge').textContent = `${completed} / ${LO_CHECKLIST_ITEMS.length} Bagian Selesai`;
+      document.getElementById('lo-progress-bar').style.width = `${Math.round((completed / LO_CHECKLIST_ITEMS.length) * 100)}%`;
+    }
+
+    function toggleChecklist(idx, checked) {
+      appState.checklist[idx] = Boolean(checked);
+      renderChecklist();
+      showInlineStatus('Progres daftar periksa tersimpan.');
+      persistState();
+    }
+
+    function saveNotes(val) {
+      appState.notes = val;
+      showInlineStatus('Catatan strategi tersimpan.');
+      persistState();
+    }
+
+    function showInlineStatus(msg) {
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = msg;
+    }
+
+    function exportSummary() {
+      const doneCount = appState.checklist.filter(Boolean).length;
+      let totalScore = 0;
+      RUBRIC_CRITERIA.forEach(c => { if (appState.rubricScores[c.id]) totalScore += appState.rubricScores[c.id] * c.weight; });
+      const lines = [
+        'RINGKASAN KERJA PjBL — PENYELESAIAN SENGKETA BISNIS (ES25020)',
+        'STIT Darul Hijrah Martapura — Prodi Ekonomi Syariah',
+        'Kasus: PT Barito Kapital Syariah vs CV Borneo Agro Lestari',
+        `Progres Legal Opinion: ${doneCount} dari ${LO_CHECKLIST_ITEMS.length} bagian siap`,
+        `Proyeksi Skor Rubrik: ${totalScore.toFixed(1)} / 100 (Bobot 4%: ${(totalScore * 0.04).toFixed(2)} poin)`,
+        '',
+        'Daftar Periksa:',
+        ...LO_CHECKLIST_ITEMS.map((item, idx) => `[${appState.checklist[idx] ? 'X' : ' '}] ${item}`),
+        '',
+        'Catatan Strategi Kelompok:',
+        appState.notes || '(Belum ada catatan)'
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'legal-opinion-ringkasan-ES25020.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showInlineStatus('File legal-opinion-ringkasan-ES25020.txt berhasil diunduh.');
+    }
+
+    /* ==========================================================================
+       SIMULATION STAGES & LIVE COURTROOM TIMER
+       ========================================================================== */
+    function selectSimStage(idx) {
+      appState.simIndex = idx;
+      for (let i = 0; i < SIM_STAGES.length; i++) {
+        const t = document.getElementById(`sim-tab-${i}`);
+        if (t) t.classList.toggle('active', i === idx);
+      }
+      const s = SIM_STAGES[idx] || SIM_STAGES[0];
+      document.getElementById('sim-detail').innerHTML = `
+        <div><span class="stamp navy">${s.tag}</span></div>
+        <h4 class="subhead-caslon" style="margin:0;">${s.title}</h4>
+        <p style="margin:0;">${s.body}</p>`;
+
+      stopTimer();
+      timerSeconds = s.dur * 60;
+      document.getElementById('timer-stage-label').textContent = `Timer Tahap ${idx + 1} (Alokasi ${s.dur} Menit)`;
+      updateTimerDisplay();
+      persistState();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      const el = document.getElementById('timer-display');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      el.classList.toggle('urgent', timerSeconds <= 60);
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        document.getElementById('btn-timer-toggle').textContent = '⏸ Jeda';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            stopTimer();
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) btn.textContent = '▶ Mulai';
+    }
+
+    function addTimerMinute() { timerSeconds += 60; updateTimerDisplay(); }
+    function resetTimer() {
+      stopTimer();
+      const s = SIM_STAGES[appState.simIndex] || SIM_STAGES[0];
+      timerSeconds = s.dur * 60;
+      updateTimerDisplay();
+    }
+
+    /* ==========================================================================
+       RUBRIC CALCULATOR
+       ========================================================================== */
+    function renderRubric() {
+      const container = document.getElementById('rubric-rows');
+      container.innerHTML = RUBRIC_CRITERIA.map(c => {
+        const cur = appState.rubricScores[c.id];
+        const btns = RUBRIC_TIERS.map(t => `
+          <button type="button" class="tier-btn ${cur === t.score ? 'active' : ''}" onclick="setRubricTier('${c.id}', ${t.score})">
+            <span>${t.label}</span>
+            <span style="font-size:0.7rem;opacity:0.8;">${t.range}</span>
+          </button>`).join('');
+        return `<div class="rubric-row">
+          <div>
+            <div style="font-weight:600;">${c.label} <span class="stamp" style="margin-left:4px;">${Math.round(c.weight * 100)}%</span></div>
+            <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:3px;">${c.desc}</div>
+          </div>
+          <div class="tier-group">${btns}</div>
+        </div>`;
+      }).join('');
+      updateRubricSummary();
+    }
+
+    function setRubricTier(id, score) {
+      appState.rubricScores[id] = score;
+      renderRubric();
+      persistState();
+    }
+
+    function updateRubricSummary() {
+      let total = 0;
+      let anySet = false;
+      RUBRIC_CRITERIA.forEach(c => {
+        const v = appState.rubricScores[c.id];
+        if (v !== null && v !== undefined) { total += v * c.weight; anySet = true; }
+      });
+      document.getElementById('rubric-total-stamp').textContent = `Proyeksi Nilai: ${Math.round(total)} / 100`;
+      document.getElementById('rubric-score-val').textContent = total.toFixed(1).replace('.', ',');
+      document.getElementById('rubric-weight-val').textContent = `${(total * 0.04).toFixed(2).replace('.', ',')} poin`;
+      const gradeEl = document.getElementById('rubric-grade-val');
+      if (!anySet) gradeEl.textContent = 'Pilih semua dimensi';
+      else if (total >= 80) gradeEl.textContent = 'Sangat Baik (Siap C6)';
+      else if (total >= 70) gradeEl.textContent = 'Baik (Perlu Perincian)';
+      else if (total >= 60) gradeEl.textContent = 'Cukup (Perbaiki Dasar Hukum)';
+      else gradeEl.textContent = 'Kurang (Revisi Menyeluruh)';
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik lagi untuk konfirmasi';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Atur Ulang Progres';
+      appState.checklist = [false, false, false, false, false, false];
+      appState.notes = '';
+      appState.rubricScores = { substansi: null, analisis: null, performa: null, profesional: null };
+      document.getElementById('lo-notes').value = '';
+      renderChecklist();
+      renderRubric();
+      showInlineStatus('Seluruh progres telah diatur ulang.');
+      persistState();
+    }
+
+    /* ==========================================================================
+       MINI QUIZ
+       ========================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_DATA.map((item, qi) => {
+        const picked = quizAnswers[qi];
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = '';
+          if (picked !== undefined) {
+            if (oi === item.ans) cls = 'correct';
+            else if (oi === picked) cls = 'wrong';
+          }
+          return `<button type="button" class="quiz-opt ${cls}" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+        }).join('');
+        return `<div class="quiz-card">
+          <p class="quiz-q">${item.q}</p>
+          <div class="quiz-opts">${optsHtml}</div>
+          <div class="quiz-rationale ${picked !== undefined ? 'show' : ''}">
+            <strong>${picked === item.ans ? '✓ Tepat!' : '✕ Kurang tepat.'}</strong> ${item.why}
+          </div>
+        </div>`;
+      }).join('');
+      const score = Object.keys(quizAnswers).filter(k => quizAnswers[k] === QUIZ_DATA[k].ans).length;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function answerQuiz(qi, oi) { quizAnswers[qi] = oi; renderQuiz(); }
+    function resetQuiz() { quizAnswers = {}; renderQuiz(); }
+
+    /* ==========================================================================
+       GLOSSARY GRID
+       ========================================================================== */
+    function setGlossaryCat(cat, btn) {
+      activeGlossCat = cat;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const q = (document.getElementById('glossary-search')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('glossary-grid');
+      const entries = Object.entries(GLOSSARY).filter(([, v]) => {
+        const matchCat = activeGlossCat === 'all' || v.cat === activeGlossCat;
+        const matchQ = !q || v.term.toLowerCase().includes(q) || v.exp.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!entries.length) {
+        grid.innerHTML = `<p style="color:var(--ink-muted);margin:0;">Tidak ada istilah yang cocok dengan pencarian Anda.</p>`;
+        return;
+      }
+      grid.innerHTML = entries.map(([key, v]) => `
+        <article class="gloss-card" id="gloss-${key}">
+          <div><span class="stamp">${v.cat}</span></div>
+          <h4 class="gloss-term">${v.term}</h4>
+          <div class="gloss-exp">${v.exp}</div>
+          <p class="gloss-desc">${v.desc}</p>
+        </article>`).join('');
+    }
+
+    /* ==========================================================================
+       CHART.JS (ADAPTS TO LIGHT/DARK THEME)
+       ========================================================================== */
+    function getToken(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+    function initClaimChart() {
+      const canvas = document.getElementById('claimChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (claimChartInstance) claimChartInstance.destroy();
+
+      const c1 = getToken('--data-1'), c2 = getToken('--data-2'), c3 = getToken('--data-3'), c4 = getToken('--data-4');
+      const gridColor = getToken('--outline-soft'), inkColor = getToken('--ink'), mutedColor = getToken('--ink-muted');
+
+      claimChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Modal Pokok Akad (Ra’sul Maal)',
+            'Pengalihan ke Batu Bara (Ta’addi)',
+            'Kerusakan Gudang & Takaful (Taqshir)',
+            'Hak Bagi Hasil 40% Ditahan',
+            'Biaya Riil Audit (Ta’widh)',
+            'Total Klaim Materiil Pemohon',
+            'Nilai Agunan (SHM No. 1148)'
+          ],
+          datasets: [{
+            label: 'Nilai Rupiah (Juta Rp)',
+            data: [5000, 2200, 800, 240, 60, 5300, 6500],
+            backgroundColor: [c1, c2, c2, c4, c4, c1, c3],
+            borderRadius: 4,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: { label: ctx => `Rp ${Number(ctx.raw).toLocaleString('id-ID')} Juta` }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: mutedColor, callback: v => `Rp${(v / 1000).toFixed(1).replace('.', ',')} M` }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: inkColor, font: { size: 11.5, weight: '500' } }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==========================================================================
+       SCROLL PROGRESS, SCROLL-SPY, REVEAL & INIT
+       ========================================================================== */
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0;
+      document.getElementById('reading-progress').style.width = `${pct}%`;
+
+      const btt = document.getElementById('back-to-top');
+      if (btt) btt.classList.toggle('show', scrollTop > 420);
+
+      // Scroll-spy
+      const sections = document.querySelectorAll('main section[id]');
+      let currentId = 'bagian-demarkasi';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 130) currentId = sec.id;
+      });
+      document.querySelectorAll('#nav-links .toc-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    function initScrollReveal() {
+      const secs = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) { secs.forEach(s => s.classList.add('visible')); return; }
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.06 });
+      secs.forEach(s => obs.observe(s));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      applyFootnoteMode();
+      numberInlineTerms();
+
+      const notesEl = document.getElementById('lo-notes');
+      if (notesEl) notesEl.value = appState.notes;
+
+      selectDiagnostic(appState.diagIndex);
+      selectProcStep(appState.procIndex);
+      selectLoSection(appState.loIndex);
+      selectSimStage(appState.simIndex);
+      renderChecklist();
+      renderRubric();
+      renderQuiz();
+      renderGlossary();
+      initScrollReveal();
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    });
+  </script>
+</body>
+</html>
